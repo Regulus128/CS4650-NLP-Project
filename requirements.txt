@@ -1,0 +1,16 @@
+# Data and official DROP evaluation
+numpy>=1.24,<3
+scipy>=1.10,<2
+pandas
+scikit-learn
+
+# Neural models (R2 verifies GPU compatibility before training)
+torch
+transformers
+datasets
+sentencepiece
+accelerate
+tqdm
+
+# Tests
+pytest>=7,<10

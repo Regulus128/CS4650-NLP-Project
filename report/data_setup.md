@@ -1,0 +1,99 @@
+# Data, evaluation, and experimental setup (R1 draft)
+
+## Data
+
+We use the original DROP release, which contains 77,409 training questions and
+9,536 official development questions across all domains. These counts were
+verified against the downloaded JSON. We retain passages whose IDs begin with
+`nfl_`. We sort the original training passage IDs, shuffle them using Python's
+`random.Random(42)`, and reserve the first `ceil(0.10 * N)` passages for internal
+development. Official development is reserved for the final test set. No passage
+ID or source question ID overlaps across the three splits.
+
+| Split | Passages | Questions | Number | Single span | Multiple spans | Date |
+|---|---:|---:|---:|---:|---:|---:|
+| Train | 2,663 | 37,432 | 23,410 | 11,797 | 2,222 | 3 |
+| Internal dev | 296 | 4,146 | 2,590 | 1,295 | 261 | 0 |
+| Test (official dev) | 188 | 2,796 | 1,788 | 897 | 111 | 0 |
+
+Answer-type counts use the primary annotation. All answer alternatives are
+preserved for scoring. Official train, and therefore internal dev, normally
+contains only the primary answer. Official dev additionally supplies validated
+answers. One official-dev NFL passage contains two questions with the same
+source query ID and different text. We retain both rows, add `__duplicate_2` to
+the second processed ID, and retain its original ID in `source_query_id`.
+Thus prediction IDs are unique without removing any question.
+
+Source archive SHA-256:
+`39d2278a29fd729de301b111a45f434c24834f40df8f4ff116d864589e3249d6`.
+Source JSON hashes, counts, and split settings are saved in
+`outputs/data_stats.json`. Dataset and evaluator provenance are documented in
+the README and `src/eval/UPSTREAM.md`.
+
+## Metrics
+
+We use the unmodified official DROP answer converter and EM/F1 implementation.
+For each question we compute EM and F1 against every nonempty reference answer
+and maximize each metric independently. Multi-span answers use the official
+alignment and numerical matching rules. We average per-question scores and
+report percentages. Missing predictions contribute zero and are counted
+explicitly. Invalid or duplicate IDs are rejected. Answer-type breakdowns use
+the primary reference type consistently, rather than changing with the model's
+best-matching alternative.
+
+Heuristic categories use fixed question-text rules for lookup, count,
+comparison/superlative, ordering, arithmetic, multi-step, and other. These are
+approximate analysis labels, not an executable parser or a replacement for the
+planned manual annotations. Train template statistics mask capitalized name
+candidates and numeric expressions; their limitations include lowercase names,
+capitalized common words, and incomplete number-word normalization.
+
+## Comparisons and significance
+
+We compare all systems on identical question IDs. The routed subset is defined
+by System C's `routed=true`; A and B are evaluated on exactly that same subset.
+The routing rate uses all questions as the denominator. Comparisons use a paired
+bootstrap of per-question F1 differences (candidate minus A), with 10,000
+resamples, seed 42, and a 95% percentile interval. Both systems use the same
+sampled question indices. Differences and interval bounds are reported in
+percentage points. The exact two-sided McNemar test conditions on discordant
+EM outcomes and uses a Binomial(n, 0.5) test; with no discordances, p=1.
+
+Question-level resampling follows the plan but does not model correlation among
+questions sharing a passage. Intervals are pointwise, not corrected for multiple
+comparisons. These limitations should accompany the final results.
+
+Router-oracle reports the independent per-question maxima of A/C EM and F1 as
+an optimistic bound. C-oracle comparisons restrict ordinary C to precisely the
+same gold-record passages and require all questions from those passages.
+
+## Freeze and gold release protocol
+
+R3/R4 use only train and internal dev before F; R1 keeps event-gold annotations
+sealed until G. Task F freezes extraction, QA, and baseline code, routing
+policy, and checkpoints after the real dev dry run. The checkpoint paths and
+hashes are recorded in `report/results/freeze_manifest.json`, and the reviewed
+revision receives the annotated `v-freeze` tag.
+
+Test records (R3.7) and A predictions (R2.6) follow F. B predictions also require
+test records; C predictions (R4.6) require records and A's fallback predictions.
+Each test prediction file is generated once. R1 records the completed test
+event-gold SHA-256 before any test score is shown, then releases the gold under
+G after F and R1.5. G is independent of R1.7. R3.8 evaluates test extraction and
+R4.7 computes diagnostics after G.
+
+Before scoring, verify each input hash against the manifest. R1.7 can produce
+main tables while extraction/oracle inputs are pending, then regenerate tables
+from the same frozen predictions when they arrive. Generated working files
+remain in `outputs/`; reviewed final copies go in `report/results/`. Any
+post-freeze bug fix must document before/after results.
+
+Per-template analysis follows plan §4.4: `template_id` is T1–T10 whenever parsing
+matches, even if execution abstains, and null otherwise. We report both the
+matched-question and routed-question subsets, comparing all systems on the
+same IDs within each subset. Coverage uses all questions as the denominator;
+the within-template routing rate uses matched questions as the denominator.
+
+Actual model hyperparameters, hardware, and experimental results belong in the
+final report once supported by run artifacts. Completion evidence and remaining
+work are tracked in [progress.md](progress.md).

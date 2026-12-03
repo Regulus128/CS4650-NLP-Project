@@ -1,0 +1,20 @@
+# Generated datasets and experiment artifacts
+/data/
+/checkpoints/
+/outputs/
+
+# Local Python environment and caches
+/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Sealed annotations (gold released explicitly in task G with git add -f)
+/annotations/*test*
+/annotations/*sealed*
