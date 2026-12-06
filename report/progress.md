@@ -1,6 +1,6 @@
 # Project progress
 
-Last updated: **December 3, 2026**. Task IDs and dependencies follow
+Last updated: **December 6, 2026**. Task IDs and dependencies follow
 [plan.md](../plan.md). This file is the shared progress tracker; the README
 contains setup, usage, and [integration contracts](../README.md#table-input-contracts).
 
@@ -47,13 +47,13 @@ Named owners remain unassigned in the plan; the current contributor is R1.
 
 | Task | State | Evidence / next action | Dependencies for completion |
 |---|---|---|---|
-| R3.1 Schema + serializer | Not reported | Only package skeleton in checkout; publish `EventRecord` and serializer | K; unblocks R1 annotation and R4 code |
-| R3.2 Dev gold | Not reported | `gold_events_dev.jsonl` not supplied | R1.1 available |
-| R3.3 Extractor v1 | Not reported | Extractor and regression cases not supplied | R3.1 |
-| R3.4 Train/dev records | Not reported | `records_train.jsonl` / `records_dev.jsonl` not supplied | R3.3; R1.1 available |
-| R3.5 Extraction eval | Not reported | Event/field metrics not supplied | R3.2, R3.4 |
-| R3.6 Extractor v2 | Not reported | Dev-error fixes not supplied | R3.5, R4.5 |
-| R3 report draft | Not reported | Extraction Methods draft not supplied | R3.3 |
+| R3.1 Schema + serializer | Complete | Shared dataclass and serializer in src/extraction | Available to R1, R2 and R4; receipt unconfirmed |
+| R3.2 Dev gold | Prepared | 10 internal-dev passages, 72 assistant-annotated plays in annotations/gold_events_dev.jsonl | Independent human review outstanding |
+| R3.3 Extractor v1 | Complete | Patterns, quarter tracking and train-derived tests | Available locally |
+| R3.4 Train/dev records | Complete | 2,663 train and 296 dev passage rows; generation commands in report/extraction.md | Ready for R2/R4; receipt unconfirmed |
+| R3.5 Extraction eval | Complete on current annotations | 39 matches, 41 predictions, 72 references; dev F1 0.6903 | Re-score if annotations change |
+| R3.6 Extractor v2 | Waiting | Dev metrics available | R4.5 routed dev error log |
+| R3 report draft | Complete | [Extraction methods and dev evaluation](extraction.md) | Update after v2 and freeze |
 | R3.7 Test records | Waiting | Use tagged extractor without code changes | F |
 | R3.8 Test extraction metrics | Waiting | Send metric JSON to R1 | R3.7, G |
 
@@ -99,8 +99,7 @@ Named owners remain unassigned in the plan; the current contributor is R1.
 ## Next handoffs
 
 1. **R2:** use train/dev and the official scoring API for R2.1/R2.2; return A_dev.
-2. **R3:** provide the schema/serializer to unblock R1.5 and R4.2/R4.3; annotate
-   internal-dev gold and generate train/dev records.
+2. **R3:** share the available v1 schema, serializer and train/dev records; review the dev annotations and await R4’s routed error log.
 3. **R4:** use train template statistics and implement the parser/executor;
    provide C_dev with full routing/template metadata.
 4. **R1:** finish gold annotation when schema arrives; run the real dev table
