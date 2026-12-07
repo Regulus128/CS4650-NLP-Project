@@ -107,8 +107,20 @@ percentages; the upstream CLI expects original DROP JSON.
 
 ## Evaluation and analysis
 
-Run these on **internal dev** before freeze. Prediction files must first be
-produced by R2/R4; the filenames below are the expected handoff locations.
+Run these on **internal dev** before freeze. To generate System C predictions
+from R3's event records and R2's System A predictions, run the router.
+
+```bash
+python -m src.qa.router --questions data/processed/dev.jsonl \
+  --records data/processed/records_dev.jsonl \
+  --fallback outputs/predictions/A_dev.jsonl \
+  --output outputs/predictions/C_dev.jsonl
+```
+
+Omit `--fallback` for a symbolic-only smoke run. Abstentions then produce an
+empty prediction list. The router prints the routing rate and abstention counts.
+Use `python -m pytest -q tests/qa` to check the parser, executor, and integration
+with the extractor on synthetic data.
 
 ```bash
 python -m src.eval.evaluate --gold data/processed/dev.jsonl \

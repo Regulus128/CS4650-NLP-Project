@@ -1,6 +1,6 @@
 # Project progress
 
-Last updated: **December 6, 2026**. Task IDs and dependencies follow
+Last updated: **December 7, 2026**. Task IDs and dependencies follow
 [plan.md](../plan.md). This file is the shared progress tracker; the README
 contains setup, usage, and [integration contracts](../README.md#table-input-contracts).
 
@@ -16,7 +16,7 @@ of this tracker.
 States: **Complete**, **In progress**, **Waiting**, **Not reported**, and
 **Not started**. “Not reported” means no deliverable or owner update is available
 in this checkout; it does not imply a teammate has done no work elsewhere.
-Named owners remain unassigned in the plan; the current contributor is R1.
+Named owners remain unassigned in the plan.
 
 ## R1 — Data and evaluation
 
@@ -61,10 +61,10 @@ Named owners remain unassigned in the plan; the current contributor is R1.
 
 | Task | State | Evidence / next action | Dependencies for completion |
 |---|---|---|---|
-| R4.1 Templates | Not reported | Train statistics available from R1; parser template list not supplied | K; R1.3 available |
-| R4.2 Parser | Not reported | Only package skeleton in checkout | R4.1, R3.1 |
-| R4.3 Executor | Not reported | Hand-written record tests and executor not supplied | R3.1 |
-| R4.4 Router + C_dev | Not reported | `C_dev.jsonl` not supplied; include T1–T10/null `template_id` on every row | R4.2, R4.3, R3.4, R2.3 for real fallback |
+| R4.1 Templates | In progress | Draft T1–T7 matchers in `src/qa/parser.py` | Review R1.3 train statistics and train questions when delivered |
+| R4.2 Parser | In progress | Three synthetic questions per core template and unsupported-question tests in `tests/qa` | Refine train-derived wording and test dev coverage |
+| R4.3 Executor | Complete | `src/qa/executor.py` uses R3's `EventRecord` schema. Hand-written record tests cover core operations and abstentions | Compare tie handling on dev during R4.5 |
+| R4.4 Router + C_dev | In progress | `src/qa/router.py` preserves template and abstention metadata. Synthetic integration exercises R3's extractor and R1's scoring API | Run on internal dev records and hand off `C_dev.jsonl` to R1 after R2.3 |
 | R4.5 Dev error loop | Not reported | Error log and final routing policy not supplied | R4.4; R1.2 available |
 | R4 report drafts | Not reported | Intro/hypotheses and QA Methods not supplied | Intro can start now; Methods uses R4.4 |
 | R4.6 C_test | Waiting | Generate once from tagged code with A_test fallback | F, A_test from R2.6, R3.7 |
