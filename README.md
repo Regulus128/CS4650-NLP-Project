@@ -201,6 +201,22 @@ This saves 20 passage IDs (seed 42) and source metadata under `annotations/`;
 it does not create event annotations. Annotate using R3's agreed event schema.
 Keep the gold records sealed until task G, which requires F and R1.5.
 
+Check annotation structure and source alignment without computing test scores:
+
+```bash
+python -m src.data.validate_gold \
+  --gold annotations/gold_events_test.jsonl \
+  --data data/processed/test.jsonl --ids annotations/test_passage_ids.txt \
+  --output outputs/validation/gold_test_validation.json
+```
+
+This validates fields, evidence spans, surface-form names, ordering and sample
+membership. It does not establish event completeness or semantic correctness;
+independent review and adjudication are required before finalizing gold. Keep
+review notes sealed alongside the annotations and record the final reviewed
+file hash before any test score is seen. Draft hashes are provenance records,
+not freeze commitments.
+
 ## Freeze and reproducibility
 
 Follow [plan §6](plan.md#6-freeze-task-f-and-gold-release-task-g). Freeze the

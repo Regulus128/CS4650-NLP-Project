@@ -29,7 +29,7 @@ def main():
     args.output.write_text(content, encoding="utf-8")
     write_json(args.output.with_suffix(".metadata.json"), {
         "seed": args.seed, "count": args.count, "source_sha256": sha256(args.gold),
-        "status": "Sample selected only; annotations await R3.1 schema. Sealed until task F.",
+        "status": "Sample selected only; event annotation/review is managed separately. Sealed until task G.",
     })
     print(f"Selected {len(ids)} sealed passage IDs in {args.output}; no event annotations created")
 

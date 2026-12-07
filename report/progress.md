@@ -26,7 +26,7 @@ Named owners remain unassigned in the plan; the current contributor is R1.
 | R1.2 Evaluation | Complete | `src/eval/drop_eval.py`, `evaluate.py`; official metric parity and JSONL tests | API ready for R2 checkpoint scoring and R4 error analysis |
 | R1.3 Template stats | Complete | `src/data/stats.py`; local `outputs/train_template_stats.json`, top 50 train-only templates and cross-tabs | Ready for R4.1; delivery not confirmed |
 | R1.4 Significance | Complete | `src/eval/significance.py`; seeded paired bootstrap and exact McNemar tests | Available to R1.6 |
-| R1.5 Test gold | In progress | 20 fixed-seed passage IDs and source hash saved locally; `src/data/sample_gold.py` | R3.1 schema needed before annotation; no gold event file yet |
+| R1.5 Test gold | In progress | 20 passages / 167 assistant-transcribed events saved locally and structurally validated; SHA-256 recorded locally | Independent human review and ambiguity adjudication required before final gold hash; sealed until G |
 | R1.6 Tables + dev dry run | In progress | `src/analysis/make_tables.py`, `categorize.py`; all eight sections tested synthetically; template contract updated | Real A_dev/C_dev needed, B_dev if included; synthetic checks do not complete this task |
 | R1 report drafts | In progress | [Data/metric/Setup draft](data_setup.md) | Integrate actual hyperparameters, hardware and run evidence from R2 |
 | G Gold release | Waiting | Release and hash requirements documented | F + completed R1.5; record gold hash before any test score, then release and notify R3/R4 |
@@ -83,7 +83,7 @@ Named owners remain unassigned in the plan; the current contributor is R1.
 
 ## Validation and local artifacts
 
-- **55 automated tests pass**, including official metric parity, deterministic
+- **79 automated tests pass**, including official metric parity, deterministic
   splits, subset alignment, bootstrap/McNemar checks, and CLI integration.
 - Template tests cover `T1`–`T10` validation, matched-but-abstained questions,
   routed subsets, and missing metadata rejection.
@@ -102,7 +102,7 @@ Named owners remain unassigned in the plan; the current contributor is R1.
 2. **R3:** share the available v1 schema, serializer and train/dev records; review the dev annotations and await R4’s routed error log.
 3. **R4:** use train template statistics and implement the parser/executor;
    provide C_dev with full routing/template metadata.
-4. **R1:** finish gold annotation when schema arrives; run the real dev table
+4. **R1:** arrange independent review of the sealed annotation draft; run the real dev table
    pipeline when predictions arrive. Before F, prepare the checkpoint manifest;
    before test scoring, record/verify the event-gold and all input hashes.
 
@@ -139,3 +139,26 @@ Details to settle when executing freeze:
 |---|---|---|---|
 | 2026-12-03 | R1 | Data pipeline, scoring, template stats, significance, table tooling, annotation sample and report draft | R1.1–R1.4 completed; local artifacts ready |
 | 2026-12-03 | R1 | Reconciled F/G/R3.8/R4.7 and required template metadata; centralized progress here; removed README status sections | 55 tests pass; real dev predictions and schema still awaited |
+| 2026-12-06 | R1 | Pulled R3, prepared sealed annotation draft, added validator, regenerated dev artifacts | 79 tests pass; human annotation review and real dev predictions outstanding |
+
+## R1 follow-up after the R3 merge — December 6
+
+- Pulled `66fffd8` (PR #1). R3.1 is available; the previous schema blocker is
+  cleared. R1's sealed annotation draft covers all 20 selected passages and
+  167 events. It is assistant-prepared, not independently human-reviewed gold.
+- Added `src/data/validate_gold.py` and ten synthetic tests for schema fields,
+  source spans/surface forms, order and sample membership. Validation does not
+  assess semantics or completeness. Private review notes and draft hashes stay
+  under ignored paths, with the gold itself. No test scoring has occurred.
+- Regenerated train/dev records locally (2,663 / 296 passages) and saved
+  `outputs/extraction_metrics_dev.json`; reproduced 39/41/72 matched/predicted/
+  gold events and F1 0.690265. Ready for R2/R4; receipt remains unconfirmed.
+- Real R1.6 dry run still awaits A_dev/C_dev; independent annotation review is
+  outstanding for both R3's dev mini-set and R1's sealed draft.
+- **R3 regression to fix using train/synthetic evidence:** a trailing quarter
+  phrase is not applied to the preceding event. Synthetic example:
+  `Moss got a 3-yard TD run in the first quarter.` yields `quarter=null`, not 1.
+  This was found before R1 inspected test passages. R1 has left extraction
+  rules unchanged to preserve the separation in plan §1; R3 owns the fix.
+- 79 tests pass. Validation commands are in README. No freeze manifest/tag or
+  gold release was created; the draft hash is not a final gold commitment.

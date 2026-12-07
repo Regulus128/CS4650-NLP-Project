@@ -97,3 +97,20 @@ the within-template routing rate uses matched questions as the denominator.
 Actual model hyperparameters, hardware, and experimental results belong in the
 final report once supported by run artifacts. Completion evidence and remaining
 work are tracked in [progress.md](progress.md).
+
+## Event-gold annotation provenance
+
+R1 sampled 20 test passages using seed 42 and transcribed a sealed draft directly
+from passage text after R3 supplied the shared schema. An AI assistant prepared
+167 event records without consulting extractor predictions or test QA answers.
+Team attribution remains null; unknown values are not filled from external game
+reports. Conversions, aggregate recap totals and duplicate descriptions are
+excluded. Shared evidence spans can support multiple coordinated scoring plays.
+
+Structural validation checks schema, exact source offsets/surface forms, order,
+and sample membership. It cannot establish event completeness or correctness.
+Ambiguous multiplicities, recap policy and quarter transitions require
+independent human review. The draft must not be described as finalized,
+human-annotated gold until review and adjudication are completed. Private review
+notes and draft hashes stay sealed; the final reviewed hash must be recorded
+before any test scores are seen. See progress.md for current completion state.
