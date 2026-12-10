@@ -36,12 +36,12 @@ Named owners remain unassigned in the plan; the current contributor is R1.
 
 | Task | State | Evidence / next action | Dependencies for completion |
 |---|---|---|---|
-| R2.1 Format + smoke train | Not reported | Only package skeleton in checkout; confirm GPU, add formatting/tokenizer checks and smoke run | K; R1.1 available |
-| R2.2 Train A | Not reported | Training logs/checkpoints not supplied | R2.1; R1.2 scoring available |
-| R2.3 A_dev | Not reported | `outputs/predictions/A_dev.jsonl` not supplied | R2.2 |
-| R2.4 B training + B_dev | Not reported | B artifacts not supplied; record an explicit cut decision if omitted | R2.2, R3.1, R3.4 |
-| R2.5 Report | Not reported | Related Work and model Methods draft not supplied | Related Work can start now; Methods uses R2.2 |
-| R2.6 Test predictions | Waiting | Generate A after F; B also needs test records | F; R3.7 for B only |
+| R2.1 Format + smoke train | Complete | RTX 5070 with BF16 verified. Smoke test completed with EM 28.125 and F1 33.938. Train/dev truncation: 13%/25%. | None |
+| R2.2 Train A | Complete | T5-base trained for 3 epochs. Dev EM 45.369, F1 49.781. Train/dev truncation: 13.75%/15.61%. Best model saved to `checkpoints/A/best`. | None |
+| R2.3 A_dev | Complete | `A_dev.jsonl` generated and delivered via Teams. | None |
+| R2.4 B training + B_dev | Complete | T5-base trained for 3 epochs. Dev EM 45.321, F1 49.776. Train/dev truncation: 20.86%/28.32%. Best model saved to `checkpoints/B/best`. `B_dev.jsonl` delivered via Teams. | None |
+| R2.5 Report | Complete | Related Work, neural model Methods, training configuration and development results documented in `report/neural_models.md`. | None |
+| R2.6 Test predictions | Waiting | Both trained models ready for final test predictions. | F; R3.7 for B only |
 
 ## R3 — Event extraction
 
@@ -140,6 +140,9 @@ Details to settle when executing freeze:
 | 2026-12-03 | R1 | Data pipeline, scoring, template stats, significance, table tooling, annotation sample and report draft | R1.1–R1.4 completed; local artifacts ready |
 | 2026-12-03 | R1 | Reconciled F/G/R3.8/R4.7 and required template metadata; centralized progress here; removed README status sections | 55 tests pass; real dev predictions and schema still awaited |
 | 2026-12-06 | R1 | Pulled R3, prepared sealed annotation draft, added validator, regenerated dev artifacts | 79 tests pass; human annotation review and real dev predictions outstanding |
+| 2026-12-09 | R2 | Implemented T5 formatting, training and prediction pipeline; configured local RTX 5070 environment | R2.1 in progress; smoke training pending |
+| 2026-12-09 | R2 | Completed GPU setup and 1k-example T5-base smoke training. EM 28.125, F1 33.9375. | R2.1 complete; R2.2 training started |
+| 2026-12-10 | R2 | Completed T5-base training for Systems A and B on RTX 5070. | A_dev and B_dev generated and delivered via Teams. A: EM 45.369, F1 49.781; B: EM 45.321, F1 49.776. R2.1–R2.4 complete. |
 
 ## R1 follow-up after the R3 merge — December 6
 
