@@ -1,6 +1,6 @@
 # Project progress
 
-Last updated: **December 6, 2026**. Task IDs and dependencies follow
+Last updated: **December 10, 2026**. Task IDs and dependencies follow
 [plan.md](../plan.md). This file is the shared progress tracker; the README
 contains setup, usage, and [integration contracts](../README.md#table-input-contracts).
 
@@ -16,7 +16,7 @@ of this tracker.
 States: **Complete**, **In progress**, **Waiting**, **Not reported**, and
 **Not started**. “Not reported” means no deliverable or owner update is available
 in this checkout; it does not imply a teammate has done no work elsewhere.
-Named owners remain unassigned in the plan; the current contributor is R1.
+Named owners remain unassigned in the plan.
 
 ## R1 — Data and evaluation
 
@@ -27,7 +27,7 @@ Named owners remain unassigned in the plan; the current contributor is R1.
 | R1.3 Template stats | Complete | `src/data/stats.py`; local `outputs/train_template_stats.json`, top 50 train-only templates and cross-tabs | Ready for R4.1; delivery not confirmed |
 | R1.4 Significance | Complete | `src/eval/significance.py`; seeded paired bootstrap and exact McNemar tests | Available to R1.6 |
 | R1.5 Test gold | In progress | 20 passages / 167 assistant-transcribed events saved locally and structurally validated; SHA-256 recorded locally | Independent human review and ambiguity adjudication required before final gold hash; sealed until G |
-| R1.6 Tables + dev dry run | In progress | `src/analysis/make_tables.py`, `categorize.py`; all eight sections tested synthetically; template contract updated | A_dev and B_dev received and scored; collect the R4 C_dev handoff for the team dry run |
+| R1.6 Tables + dev dry run | Complete | Generated all eight table sections on 4,146 internal-dev questions with A/B/C and R3 dev extraction metrics. Working tables in `outputs/tables/dev/`. | Repeat with the selected routing policy before F. Manual labels and C-oracle inputs are later tasks. |
 | R1 report drafts | In progress | [Data/metric/Setup draft](data_setup.md) | Integrate actual hyperparameters, hardware and run evidence from R2 |
 | G Gold release | Waiting | Release and hash requirements documented | F + completed R1.5; record gold hash before any test score, then release and notify R3/R4 |
 | R1.7 Test evaluation | Waiting | Evaluation/table tooling available; `report/results/` created | F, required input hashes, A/C test predictions (B if included); R3.8/R4.7 for remaining tables |
@@ -61,10 +61,10 @@ Named owners remain unassigned in the plan; the current contributor is R1.
 
 | Task | State | Evidence / next action | Dependencies for completion |
 |---|---|---|---|
-| R4.1 Templates | Not reported | Train statistics available from R1; parser template list not supplied | K; R1.3 available |
-| R4.2 Parser | Not reported | Only package skeleton in checkout | R4.1, R3.1 |
-| R4.3 Executor | Not reported | Hand-written record tests and executor not supplied | R3.1 |
-| R4.4 Router + C_dev | Not reported | `C_dev.jsonl` not supplied; include T1–T10/null `template_id` on every row | R4.2, R4.3, R3.4, R2.3 for real fallback |
+| R4.1 Templates | In progress | Draft T1–T7 matchers in `src/qa/parser.py` | Review R1.3 train statistics and train questions when delivered |
+| R4.2 Parser | In progress | Three synthetic questions per core template and unsupported-question tests in `tests/qa` | Refine train-derived wording and test dev coverage |
+| R4.3 Executor | Complete | `src/qa/executor.py` uses R3's `EventRecord` schema. Hand-written record tests cover core operations and abstentions | Compare tie handling on dev during R4.5 |
+| R4.4 Router + C_dev | Complete | Generated `outputs/predictions/C_dev.jsonl` using the delivered A fallback and v1 dev records. Verified fallback answers on all 3,860 abstentions. | R4.5 can start with these predictions and per-template tables. |
 | R4.5 Dev error loop | Not reported | Error log and final routing policy not supplied | R4.4; R1.2 available |
 | R4 report drafts | Not reported | Intro/hypotheses and QA Methods not supplied | Intro can start now; Methods uses R4.4 |
 | R4.6 C_test | Waiting | Generate once from tagged code with A_test fallback | F, A_test from R2.6, R3.7 |
@@ -75,7 +75,7 @@ Named owners remain unassigned in the plan; the current contributor is R1.
 | Task | State | Evidence / remaining work |
 |---|---|---|
 | K Kickoff | In progress | Repo skeleton, one requirements file, ignores and shared plan exist; confirm owners, GPU allocation, deadline and format agreement |
-| F Freeze | Waiting | Real dev dry run and model/rule work incomplete; no freeze tag or manifest exists |
+| F Freeze | Waiting | Initial dev dry run passed. R4.5 routing decisions, R3.6 review, final checkpoint selection and manifest/tag remain. |
 | P1 Manual categories | Waiting | After F: 150 questions, 50 double-labeled, Cohen's κ and adjudicated labels |
 | P2 Error analysis | Waiting | Requires R1.7; use plan §7.2 samples and taxonomy |
 | P3 Final report sections | Waiting | R1.7, P1, P2 and owner drafts |
@@ -83,7 +83,7 @@ Named owners remain unassigned in the plan; the current contributor is R1.
 
 ## Validation and local artifacts
 
-- **82 automated tests pass on main**, including official metric parity, deterministic
+- **127 automated tests pass on main**, including official metric parity, deterministic
   splits, subset alignment, bootstrap/McNemar checks, and CLI integration.
 - Template tests cover `T1`–`T10` validation, matched-but-abstained questions,
   routed subsets, and missing metadata rejection.
@@ -91,7 +91,7 @@ Named owners remain unassigned in the plan; the current contributor is R1.
   answers and **0 EM/F1** with empty predictions. Stored in local
   `outputs/validation/dev_metric_sanity.json`; these are not model results.
 - Local splits: **37,432 train / 4,146 dev / 2,796 test** questions.
-- No test scores, event-gold release, model predictions, or freeze have been
+- No test scores, event-gold release, test predictions, or freeze have been
   produced by this R1 workflow. Generated datasets and outputs are ignored by
   Git and must be regenerated or transferred through the team's agreed channel.
 - R1 artifacts are prepared; teammate notification/receipt is not recorded.
@@ -100,11 +100,12 @@ Named owners remain unassigned in the plan; the current contributor is R1.
 
 1. **R2:** preserve the selected A/B checkpoints for F. R1 received both dev prediction files.
 2. **R3:** share the available v1 schema, serializer and train/dev records; review the dev annotations and await R4’s routed error log.
-3. **R4:** use train template statistics and implement the parser/executor;
-   provide C_dev with full routing/template metadata.
-4. **R1:** arrange independent review of the sealed annotation draft; run the real dev table
-   pipeline when predictions arrive. Before F, prepare the checkpoint manifest;
-   before test scoring, record/verify the event-gold and all input hashes.
+3. **R4:** review routed errors and compare each template against A on the same questions. Share the labeled errors with R3 and select the routing policy on dev.
+4. **R1:** arrange human review of the sealed draft and repeat the tables after policy selection.
+
+On the initial dev run, C answered 286 of 4,146 questions symbolically (6.90%).
+On those 286 questions, EM was 76.92% for A, 75.87% for B and 52.45% for C.
+Overall EM/F1 was 45.27/49.68 for A, 45.30/49.77 for B and 43.58/48.02 for C.
 
 ## Plan reconciliation and open details
 
