@@ -82,16 +82,30 @@ Do not use manual gold event annotations for model B. Then:
 
 Use the same model and training hyperparameters as the selected A run, adding the same overrides if needed. Each model starts from the original pretrained weights independently. B is optional under the plan if time runs out; A is required.
 
-## 6. After team freeze ONLY
+## 6. Checkpoint handoff for freeze
 
-After checkpoint selection and team freeze, and after R3 supplies frozen test records for B:
+Before F, send R1 the directory fingerprints of both selected checkpoints.
+Keep each checkpoint’s parent `run_config.json` available for the prediction
+CLI. [Checkpoint fingerprint instructions](README.md#checkpoint-fingerprints-at-freeze)
+
+## 7. After team freeze ONLY
+
+From the tagged revision, generate A immediately after F and send it to R1
+and R4 for evaluation and fallback routing.
 
 ```powershell
 & $py -m src.baseline.predict_t5 --system A --split test --after-freeze
+```
+
+Once R3 supplies `data/processed/records_test.jsonl` from R3.7, generate B
+if it is included in the frozen experiment.
+
+```powershell
 & $py -m src.baseline.predict_t5 --system B --split test --after-freeze
 ```
 
-Omit B if cut. Use the selected checkpoint path if not default. Share both prediction files with R1/R4. Do not tune from test scores or generate test predictions before the freeze. Coordinate the freeze manifest and artifact hashes with R1; these scripts log input hashes and configuration but do not create the team freeze manifest.
+Use the selected checkpoint path if it differs from the default. Send B to
+R1 and R4 when ready.
 
 ## Outputs
 

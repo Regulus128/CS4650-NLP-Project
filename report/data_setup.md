@@ -94,23 +94,54 @@ matched-question and routed-question subsets, comparing all systems on the
 same IDs within each subset. Coverage uses all questions as the denominator;
 the within-template routing rate uses matched questions as the denominator.
 
-Actual model hyperparameters, hardware, and experimental results belong in the
-final report once supported by run artifacts. Completion evidence and remaining
-work are tracked in [progress.md](progress.md).
+## Model setup
+
+R2 trained separate T5-base models for A and B on an NVIDIA GeForce RTX 5070
+with PyTorch 2.7.1+cu128, BF16 and gradient checkpointing. Each run used seed
+42, AdamW at 1e-4, three epochs and an effective batch of 32 (four examples
+per microbatch, eight accumulation steps). Input sequences were limited to 512
+tokens and targets to 32. Both runs selected checkpoint step 3510 by internal-dev
+F1. Predictions used four beams and up to 32 generated tokens. Adding v1
+event records increased input truncation from 13.75% to 20.86% on train and
+from 15.61% to 28.32% on dev. These settings come from R2’s delivered run
+configurations and summaries. See [neural model methods](neural_models.md).
+
+## Internal-dev comparisons before routing-policy selection
+
+We evaluated the delivered predictions on all 4,146 internal-dev questions.
+B gained 0.08 F1 points over A (95% paired interval −0.84 to +1.01, exact
+McNemar p = 1.00). Among the 2,590 primary number answers, F1 was 38.97 for
+A, 39.10 for B and 36.53 for C. These results give little evidence of a numeric
+gain from adding event text to T5 in this run.
+
+The initial C router used the executor for 286 questions (6.90%). On those IDs
+it corrected 16 of A’s mistakes and lost 86 exact matches that A had answered
+correctly. The other 184 had the same EM outcome. C’s routed F1 difference
+was −24.07 points (95% interval −30.06 to −17.79). Across all questions, C’s
+F1 difference was −1.66 points (−2.13 to −1.20). The exact McNemar p-value
+was 9.13e−13 in both comparisons because every fallback preserved A’s answer.
+
+To rehearse the oracle analysis, we reran the same router with R3’s dev event
+annotations on all 166 questions belonging to those ten passages. EM/F1 rose
+from 43.37/48.72 with extracted records to 44.58/49.92 with annotated records.
+This small, assistant-annotated dev sample is awaiting human review. The
+full-dev router-oracle upper bound was 45.66 EM and 50.07 F1. The final
+hypothesis tests use the held-out split after F.
 
 ## Event-gold annotation provenance
 
-R1 sampled 20 test passages using seed 42 and transcribed a sealed draft directly
-from passage text after R3 supplied the shared schema. An AI assistant prepared
-167 event records without consulting extractor predictions or test QA answers.
-Team attribution remains null; unknown values are not filled from external game
-reports. Conversions, aggregate recap totals and duplicate descriptions are
-excluded. Shared evidence spans can support multiple coordinated scoring plays.
+R1 sampled 20 test passages using seed 42. An AI assistant transcribed the
+scoring plays from passage text. At R1’s request, an AI assistant then read
+all 20 passages into a separate worksheet before comparing it with the draft
+and its ambiguity notes. Both readings identified the same 167 individually
+described plays. Adjudication changed three quarter assignments and added
+146 scoring-team names supported by the evidence sentences.
 
-Structural validation checks schema, exact source offsets/surface forms, order,
-and sample membership. It cannot establish event completeness or correctness.
-Ambiguous multiplicities, recap policy and quarter transitions require
-independent human review. The draft must not be described as finalized,
-human-annotated gold until review and adjudication are completed. Private review
-notes and draft hashes stay sealed; the final reviewed hash must be recorded
-before any test scores are seen. See progress.md for current completion state.
+Coordinated scoring plays have separate records and can share evidence spans.
+Player stat totals, duplicate recaps and conversions are excluded. Ambiguous
+multiplicities follow the explicitly described plays, with decisions recorded
+privately. Missing fields remain null. The validator checked sample membership,
+schema, order, surface forms and source spans. R1 recorded the reviewed file’s
+SHA-256 before test scoring and approved that version on December 10, 2026.
+At G, R1 releases the approved event file. The worksheet and passage-level
+decisions stay private.

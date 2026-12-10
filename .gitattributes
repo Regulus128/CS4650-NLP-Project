@@ -1,0 +1,2 @@
+# Keep the approved gold SHA-256 stable on Windows and Unix after release at G.
+/annotations/gold_events_test.jsonl -text

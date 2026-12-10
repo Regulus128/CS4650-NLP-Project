@@ -5,6 +5,7 @@
 /A_dev.jsonl
 /B_dev.jsonl
 /R2_training_results/
+/R2_checkpoint_hashes.csv
 
 # Local Python environment and caches
 /.venv/

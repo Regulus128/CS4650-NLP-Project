@@ -35,7 +35,7 @@ tests/
   data/          Data conversion and split tests
   eval/          Official metrics, JSONL evaluation, and significance tests
   analysis/      Categories, tables, and CLI integration tests
-annotations/     Hand annotations; test annotations are ignored until release
+annotations/     Event annotations and local review materials
 report/          Report drafts and shared progress tracker
   results/       Freeze manifest and reviewed final tables/metrics
 data/            Local raw and processed datasets (Git-ignored)
@@ -94,11 +94,11 @@ other input files; duplicates across passages or splits are rejected.
 
 ### Test hygiene and handoff
 
-Share only `train.jsonl` and `dev.jsonl` with R2/R3/R4 before the freeze. R3/R4
-must not inspect `data/raw/drop_dataset_dev.json`, `test.jsonl`, or test
-annotations before their release in task G (after F). These files are local, not access-controlled;
-Git ignores are a publication safeguard, not an access restriction. Generated
-data, predictions, checkpoints, and sealed test annotations are ignored by Git.
+Before F, share train and internal-dev inputs and derived artifacts with
+R2/R3/R4. R1 keeps the official DROP dev source and processed test split
+private during development. After F, the team uses the processed test split
+for the frozen runs. At G, R1 releases only the approved test event file.
+The review worksheet, prior draft and adjudication notes stay private.
 
 The vendored evaluator is unmodified upstream code; provenance and licensing
 are in [src/eval/UPSTREAM.md](src/eval/UPSTREAM.md). Its `get_metrics` returns EM/F1
@@ -178,6 +178,32 @@ matched (including executor abstentions), and `null` otherwise. Per-template
 tables report both matched and routed subsets; A/B/C use identical IDs within
 each subset.
 
+### Reproduce the R1 internal-dev handoff
+
+Start with `data/processed/dev.jsonl` and `outputs/data_stats.json` from data
+preparation. Place R2’s delivered `A_dev.jsonl` and `B_dev.jsonl` in
+`outputs/predictions/`. From the repository root, run:
+
+```bash
+python -m src.extraction.extractor data/processed/dev.jsonl data/processed/records_dev.jsonl
+python -m src.extraction.eval_extraction --split dev \
+  --gold annotations/gold_events_dev.jsonl --pred data/processed/records_dev.jsonl \
+  > outputs/extraction_metrics_dev.json
+python -m src.qa.router --questions data/processed/dev.jsonl \
+  --records data/processed/records_dev.jsonl --fallback outputs/predictions/A_dev.jsonl \
+  --output outputs/predictions/C_dev.jsonl
+python -m src.analysis.dev_audit
+```
+
+The audit replays every routing decision and verifies all fallback answers.
+`outputs/dev_audit/` contains system scores, paired tables, input hashes,
+the dev C-oracle rehearsal and the review queue. For R4.5, start a working
+copy of `routed_errors.jsonl` at `outputs/c_dev_errors.jsonl`. Fill its
+`label` field with `extraction`, `parse`, `exec` or `gold_noise`. Use
+`passage_id` to look up the dev passage and extracted records. Share the
+extraction-labeled rows with R3. Subsequent audits regenerate the queue and
+preserve the separately saved labels.
+
 ### Table input contracts
 
 C predictions require boolean `routed` and a `template_id` field. Routed
@@ -249,3 +275,15 @@ locations. Review final tables/metrics and copy them into `report/results/`
 for committing. Main tables may precede R3.8 extraction metrics and R4.7 oracle
 outputs; regenerate the tables from the same frozen predictions when those
 inputs arrive. Document any post-freeze bug fix and its before/after numbers.
+
+### Checkpoint fingerprints at freeze
+
+On the machine holding each selected checkpoint, run
+`python -m src.eval.artifact_hash checkpoints/A/best` and repeat for B.
+Keep the file inventory and put the reported directory digest and checkpoint
+path in the freeze manifest. The digest covers sorted relative filenames and
+the SHA-256 of their exact bytes, including weights, tokenizer and configs.
+To verify a copy, append `--expect DIGEST_FROM_MANIFEST`. The same command on
+a single file uses standard SHA-256. For cross-platform transfers, preserve
+exact bytes. The delivered R2 training-input hashes match the local train/dev
+data and v1 records when reproduced with Windows CRLF newlines.

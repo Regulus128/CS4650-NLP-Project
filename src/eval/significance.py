@@ -23,7 +23,7 @@ def compare(a, b, resamples=10000, seed=42):
     a_only = sum(ra["em"] == 1 and rb["em"] != 1 for ra, rb in zip(a, b))
     b_only = sum(rb["em"] == 1 and ra["em"] != 1 for ra, rb in zip(a, b))
     discordant = a_only + b_only
-    return {"n": len(a), "direction": "B minus A", "units": "percentage points",
+    return {"n": len(a), "direction": "second system minus first system", "units": "percentage points",
             "f1_difference": float(delta.mean() * 100),
             "f1_ci95": (np.quantile(boot, [0.025, 0.975]) * 100).tolist(),
             "bootstrap": {"resamples": resamples, "seed": seed, "unit": "question", "method": "paired percentile"},
