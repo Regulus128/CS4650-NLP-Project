@@ -30,7 +30,7 @@ We have not used the held-out test set for model selection. Final test predictio
 
 ## Internal development results (pre-freeze)
 
-The table below shows the development scores from the best checkpoint of each model. These are not final test scores. R1 will compare these scores with the results from the delivered prediction files.
+The table below shows the development scores from the best checkpoint of each model. These are not final test scores. R1 also scored the delivered prediction files on all 4,146 internal-dev questions. System A scored 45.273 EM and 49.684 F1, and System B scored 45.297 EM and 49.765 F1. Use these file-based scores for comparisons with the router.
 
 | Metric | System A | System B |
 |---|---:|---:|

@@ -1,16 +1,16 @@
 # Data and official DROP evaluation
-numpy>=1.24,<3
+numpy>=1.26,<3
 scipy>=1.10,<2
-pandas
-scikit-learn
+pandas>=2,<3
+scikit-learn>=1.4,<2
 
-# Neural models (R2 verifies GPU compatibility before training)
-torch
-transformers
-datasets
-sentencepiece
-accelerate
-tqdm
+# Neural models. setup_r2.ps1 installs the CUDA build of this torch version first.
+torch==2.7.1
+transformers==4.52.4
+datasets==3.6.0
+sentencepiece==0.2.0
+accelerate==1.7.0
+tqdm>=4.66,<5
 
 # Tests
 pytest>=7,<10

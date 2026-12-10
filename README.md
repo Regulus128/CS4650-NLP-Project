@@ -18,7 +18,7 @@ python -m pytest -q
 
 `requirements.txt` is the single dependency list, grouped into data/evaluation,
 neural models, and tests. Configure the PyTorch installation for your GPU before
-training. Use bf16 on compatible GPUs or fp32 otherwise; the plan excludes fp16
+training. For the Windows RTX 5070 environment, follow the [R2 setup guide](R2_START_HERE.md). Use bf16 on compatible GPUs or fp32 otherwise; the plan excludes fp16
 for T5. Run all commands from the repository root.
 
 ## Repository layout

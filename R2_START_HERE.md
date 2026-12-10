@@ -1,6 +1,6 @@
 # Role 2 — Windows / RTX 5070
 
-Merge the contents of this ZIP into the existing repository root (the folder containing `plan.md`, `README.md`, and `src`). Do not replace the repository or delete your teammates' files. New files: `src/baseline/{format,train_t5,predict_t5}.py`, `tests/baseline/test_format.py`, `requirements-r2.txt`, `setup_r2.ps1`, and this guide.
+Run these commands from the repository root to reproduce the System A and B training runs.
 
 ## 1. Install
 
@@ -11,7 +11,7 @@ powershell -ExecutionPolicy Bypass -File .\setup_r2.ps1
 $py = '.\.venv-r2\Scripts\python.exe'
 ```
 
-This creates an isolated environment and installs PyTorch 2.7.1 with CUDA 12.8 (Blackwell support), Transformers 4.52.4 and compatible dependencies. It verifies real CUDA operations and BF16, then runs the formatting tests. It does not require the standalone CUDA toolkit. The script does not change system-wide execution policy. Keep the `$py` assignment in any new PowerShell session. Keep `.venv-r2/` out of Git (add it to `.git/info/exclude` in a cloned repository, or to `.gitignore` with your team's approval).
+This creates an isolated environment and installs PyTorch 2.7.1 with CUDA 12.8 (Blackwell support), Transformers 4.52.4 and compatible dependencies. It verifies real CUDA operations and BF16, then runs the formatting tests. It does not require the standalone CUDA toolkit. The script does not change system-wide execution policy. Keep the `$py` assignment in any new PowerShell session.
 
 ## 2. Prepare data
 
@@ -101,4 +101,4 @@ Omit B if cut. Use the selected checkpoint path if not default. Share both predi
 - `outputs/runs.csv`: completed run summaries (including smoke runs, labeled).
 - `outputs/predictions/A_dev.jsonl` and `B_dev.jsonl`: predictions in the project's schema.
 
-Do not commit datasets, virtual environments, checkpoints or outputs. Share generated predictions separately; commit the code files. The training scripts were syntax checked and their three formatting/metric tests passed against your repository. Real model download, CUDA execution, and full training were not tested on your GPU here; setup and smoke train are the required validation. The first run needs internet access for the packages, original DROP archive (if not already shared) and T5 model.
+The first run downloads dependencies, the T5 model and any missing DROP data. Share generated predictions through the team handoff channel.

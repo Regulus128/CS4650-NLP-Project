@@ -2,9 +2,13 @@
 /data/
 /checkpoints/
 /outputs/
+/A_dev.jsonl
+/B_dev.jsonl
+/R2_training_results/
 
 # Local Python environment and caches
 /.venv/
+/.venv-r2/
 __pycache__/
 *.py[cod]
 .pytest_cache/

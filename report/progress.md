@@ -27,7 +27,7 @@ Named owners remain unassigned in the plan; the current contributor is R1.
 | R1.3 Template stats | Complete | `src/data/stats.py`; local `outputs/train_template_stats.json`, top 50 train-only templates and cross-tabs | Ready for R4.1; delivery not confirmed |
 | R1.4 Significance | Complete | `src/eval/significance.py`; seeded paired bootstrap and exact McNemar tests | Available to R1.6 |
 | R1.5 Test gold | In progress | 20 passages / 167 assistant-transcribed events saved locally and structurally validated; SHA-256 recorded locally | Independent human review and ambiguity adjudication required before final gold hash; sealed until G |
-| R1.6 Tables + dev dry run | In progress | `src/analysis/make_tables.py`, `categorize.py`; all eight sections tested synthetically; template contract updated | Real A_dev/C_dev needed, B_dev if included; synthetic checks do not complete this task |
+| R1.6 Tables + dev dry run | In progress | `src/analysis/make_tables.py`, `categorize.py`; all eight sections tested synthetically; template contract updated | A_dev and B_dev received and scored; collect the R4 C_dev handoff for the team dry run |
 | R1 report drafts | In progress | [Data/metric/Setup draft](data_setup.md) | Integrate actual hyperparameters, hardware and run evidence from R2 |
 | G Gold release | Waiting | Release and hash requirements documented | F + completed R1.5; record gold hash before any test score, then release and notify R3/R4 |
 | R1.7 Test evaluation | Waiting | Evaluation/table tooling available; `report/results/` created | F, required input hashes, A/C test predictions (B if included); R3.8/R4.7 for remaining tables |
@@ -83,7 +83,7 @@ Named owners remain unassigned in the plan; the current contributor is R1.
 
 ## Validation and local artifacts
 
-- **79 automated tests pass**, including official metric parity, deterministic
+- **82 automated tests pass on main**, including official metric parity, deterministic
   splits, subset alignment, bootstrap/McNemar checks, and CLI integration.
 - Template tests cover `T1`–`T10` validation, matched-but-abstained questions,
   routed subsets, and missing metadata rejection.
@@ -98,7 +98,7 @@ Named owners remain unassigned in the plan; the current contributor is R1.
 
 ## Next handoffs
 
-1. **R2:** use train/dev and the official scoring API for R2.1/R2.2; return A_dev.
+1. **R2:** preserve the selected A/B checkpoints for F. R1 received both dev prediction files.
 2. **R3:** share the available v1 schema, serializer and train/dev records; review the dev annotations and await R4’s routed error log.
 3. **R4:** use train template statistics and implement the parser/executor;
    provide C_dev with full routing/template metadata.
