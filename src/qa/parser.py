@@ -41,9 +41,9 @@ DID_VERB = r"(?P<verb>catch|throw|complete|kick|make|score|run for|rush for)"
 PLAYER = r"(?P<player>[^\W\d_][\w.'-]*(?: [^\W\d_][\w.'-]*)*)"
 EXTREME = r"(?P<extreme>longest|shortest)"
 
-T1 = re.compile(rf"how many yards (?:was|were) the {EXTREME} (?P<event>{EVENT})")
+T1 = re.compile(rf"how many yards (?:was|were) the {EXTREME} (?P<event>{EVENT})(?: of the game)?")
 T2 = re.compile(rf"who {WHO_VERB} the {EXTREME} (?P<event>{EVENT})")
-T3 = re.compile(rf"who {WHO_VERB} the (?P<ordinal>first|last|final) (?P<event>{EVENT}){PERIOD}")
+T3 = re.compile(rf"who {WHO_VERB} the (?P<ordinal>first|last|final) (?P<event>{EVENT}){PERIOD}(?: of the game)?")
 T4 = re.compile(rf"how many (?P<event>{EVENT}) did {PLAYER} {DID_VERB}{PERIOD}")
 T5 = re.compile(
     rf"how many (?P<event>{EVENT}) (?:were )?(?:"

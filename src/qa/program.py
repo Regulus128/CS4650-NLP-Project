@@ -5,7 +5,7 @@ from src.extraction.schema import EventType
 
 
 PlayerRole = Literal["scorer", "passer"]
-AbstainReason = Literal["no_parse", "no_records", "missing_field", "tie", "unsupported"]
+AbstainReason = Literal["no_parse", "no_records", "missing_field", "tie", "unsupported", "template_disabled"]
 
 
 class PlayerFilter(TypedDict):

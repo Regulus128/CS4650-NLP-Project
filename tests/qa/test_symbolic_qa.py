@@ -29,12 +29,15 @@ def events():
     ("T1", "How many yards was the longest field goal?", "48"),
     ("T1", "How many yards was the shortest TD pass?", "13"),
     ("T1", "How many yards was the longest touchdown run?", "8"),
+    ("T1", "How many yards was the longest field goal of the game?", "48"),
     ("T2", "Who caught the longest touchdown reception?", "Greg Jennings"),
     ("T2", "Who threw the shortest touchdown?", "Aaron Rodgers"),
     ("T2", "Who kicked the longest FG?", "Mason Crosby"),
     ("T3", "Who scored the first touchdown?", "Greg Jennings"),
     ("T3", "Who scored the final touchdown in the second half?", "Jordy Nelson"),
     ("T3", "Who scored the first rushing touchdown in the 3rd quarter?", "Ryan Grant"),
+    ("T3", "Who threw the first touchdown pass of the game?", "Aaron Rodgers"),
+    ("T3", "Who kicked the last field goal in the first half of the game?", "David Akers"),
     ("T4", "How many field goals did Crosby kick?", "2"),
     ("T4", "How many TD passes did GREG JENNINGS catch in the first half?", "1"),
     ("T4", "How many touchdowns did Rodgers throw in overtime?", "1"),
@@ -82,6 +85,32 @@ def test_ambiguous_surname_abstains_but_full_name_works(events):
     events[2] = replace(events[2], scorer="John Crosby")
     assert execute(parse("How many field goals did Crosby kick?").program, events) == (None, "unsupported")
     assert execute(parse("How many field goals did Mason Crosby kick?").program, events) == (["2"], None)
+
+
+@pytest.mark.parametrize("question,index,changes", [
+    ("How many field goals did Mason Crosby kick?", 4, {"scorer": "Crosby"}),
+    ("How many field goals did Crosby kick?", 4, {"scorer": "Crosby"}),
+    ("How many touchdown passes did Aaron Rodgers throw?", 6, {"passer": "Rodgers"}),
+])
+def test_counts_include_unambiguous_surname_mentions(events, question, index, changes):
+    events[index] = replace(events[index], **changes)
+    assert execute(parse(question).program, events) == (["2"], None)
+
+
+def test_full_name_abstains_when_an_ambiguous_alias_could_change_count(events):
+    events[2] = replace(events[2], scorer="John Crosby")
+    events[4] = replace(events[4], scorer="Crosby")
+    full_name = parse("How many field goals did Mason Crosby kick?").program
+    first_half = parse("How many field goals did Mason Crosby kick in the first half?").program
+    assert execute(full_name, events) == (None, "unsupported")
+    assert execute(first_half, events) == (["1"], None)
+
+
+def test_full_name_is_not_inferred_from_surname_alone(events):
+    events[0] = replace(events[0], scorer="Crosby")
+    events[4] = replace(events[4], scorer="Crosby")
+    program = parse("How many field goals did Mason Crosby kick?").program
+    assert execute(program, events) == (None, "unsupported")
 
 
 @pytest.mark.parametrize("index,changes,question", [
