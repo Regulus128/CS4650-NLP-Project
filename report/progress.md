@@ -4,7 +4,7 @@ Last updated: **December 11, 2026**. Task IDs and dependencies follow
 [plan.md](../plan.md). This file is the shared progress tracker; the README
 contains setup, usage, and [integration contracts](../README.md#table-input-contracts).
 
-**Before freeze:** System C’s final dev run is verified (45.95 EM / 50.38 F1). R1 verified the refreshed B predictions (45.13 EM / 49.58 F1) and updated the comparisons. Next, complete the [freeze checklist](../plan.md#6-freeze-task-f-and-gold-release-task-g).
+**Phase 4 is open.** Use `v-freeze` (4472e44) for test runs. R2 can generate A_test and R3 can generate test records immediately.
 
 ## How to update
 
@@ -30,7 +30,7 @@ in this checkout; it does not imply a teammate has done no work elsewhere.
 | R1.5 Test gold | Complete | R1 approved the AI-reviewed annotations for all 20 passages (167 events) on December 10. The validated SHA-256 is recorded below. | Keep sealed until G. |
 | R1.6 Tables + dev dry run | Complete | Replayed all 4,146 final C predictions, verified all 3,748 fallbacks and reproduced R4’s supplied tables. Full dev tables and input hashes in `outputs/dev_audit/`. | Carry the selected policy into F. |
 | R1 report drafts | Complete (drafts) | [Data/metric/Setup draft](data_setup.md) | Data, metrics, hardware, run settings and initial and final-policy dev comparisons integrated |
-| G Gold release | Waiting | Reviewed digest recorded before scoring | After F, release the matching file and notify R3/R4 |
+| G Gold release | Released | Approved event file published on main after F. | R1 to notify R3/R4 via team chat. |
 | R1.7 Test evaluation | Waiting | Evaluation/table tooling available; `report/results/` created | F, required input hashes, A/C test predictions (B if included); R3.8/R4.7 for remaining tables |
 
 ## R2 — Neural models
@@ -76,7 +76,7 @@ in this checkout; it does not imply a teammate has done no work elsewhere.
 | Task | State | Evidence / remaining work |
 |---|---|---|
 | K Kickoff | In progress (administrative confirmation) | All four roles have delivered work, the shared formats are in use, and GPU training and repository setup are complete. Deadline and stand-up arrangements from §11 are unconfirmed in the repository. |
-| F Freeze | In progress (preparation) | R3.6, R4.5 and the final C replay are complete. Final B comparisons are complete. The [freeze manifest](results/freeze_manifest.json) records the selected inputs. The annotated tag is pending. |
+| F Freeze | Complete | Annotated tag `v-freeze` pins the reviewed code and approved gold hash. See the [manifest](results/freeze_manifest.json). |
 | P1 Manual categories | Waiting | After F: 150 questions, 50 double-labeled, Cohen's κ and adjudicated labels |
 | P2 Error analysis | Waiting | Requires R1.7; use plan §7.2 samples and taxonomy |
 | P3 Final report sections | Waiting | R1.7, P1, P2 and owner drafts |
@@ -92,9 +92,7 @@ in this checkout; it does not imply a teammate has done no work elsewhere.
   answers and **0 EM/F1** with empty predictions. Stored in local
   `outputs/validation/dev_metric_sanity.json`; these are not model results.
 - Local splits: **37,432 train / 4,146 dev / 2,796 test** questions.
-- No test scores, event-gold release, test predictions, or freeze have been
-  produced by this R1 workflow. Generated datasets and outputs are ignored by
-  Git and must be regenerated or transferred through the team's agreed channel.
+- R1 has published the freeze tag and approved gold. Test predictions and scores are pending.
 
 The SHA-256 of the sealed, AI-reviewed event file on December 10 is
 `4881b402c03fbc9117c1ee5ae34e1f382a12eb0641880c50b8885873479d74bf`.
@@ -103,9 +101,9 @@ and validation output identify the file R1 approved on December 10.
 
 ## Next handoffs
 
-1. **R1** — create the annotated freeze tag on the reviewed manifest commit and include the approved gold digest in the tag message. Record the tagged commit in the next manifest update.
-2. **R2** — preserve the selected checkpoints and run configurations. The refreshed dev predictions are integrated. A_test follows F and B_test also needs R3.7.
-3. **R3 and R4** — the final extractor records and routing predictions have passed R1’s replay. Test generation follows F.
+1. **R2 and R3** — generate A_test and records_test respectively from the tagged revision. Share the files and hashes. R2 then generates B_test with those records.
+2. **R4** — generate C_test with the frozen policy once A_test and records_test arrive.
+3. **R1** — notify R3/R4 that the approved gold is available on main, collect and verify input hashes, then evaluate. P1 manual categorization can begin in parallel.
 
 R1 derived the expected directory digests from R2’s eight reported per-file
 hashes for each checkpoint. R2 can verify the bytes with
@@ -142,3 +140,4 @@ hashes for each checkpoint. R2 can verify the bytes with
 | 2026-12-11 | R1 | Prepared the R2 final-v2 dev prediction package with records and Windows instructions. | Awaiting B_dev_v2.jsonl. Freeze preparation is underway. |
 | 2026-12-11 | R2 / R1 | Received and scored B_dev_v2. Refreshed the policy-aware dev tables. | 340 predictions changed from v1, with 61 EM gains and 68 losses. The original B file is preserved. |
 | 2026-12-11 | R1 | Prepared the freeze manifest with R2 checkpoint inventories, approved gold digest, selected routing policy and final dev input hashes. | Replayed all 4,146 questions and passed 160 tests. Tag and post-freeze artifacts pending. |
+| 2026-12-11 | R1 | Published annotated tag `v-freeze` and released the approved gold on main after the tag. | Gold SHA-256 verified. R2.6 (A), R3.7 and P1 can begin. |

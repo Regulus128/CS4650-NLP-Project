@@ -1,6 +1,6 @@
 {
   "tag": "v-freeze",
-  "commit": null,
+  "commit": "4472e446c4e6887fb3d940457c2255d85738e12c",
   "prepared_on": "2026-12-11",
   "checkpoints": {
     "A": {
@@ -61,5 +61,6 @@
     "A_test": null,
     "B_test": null,
     "C_test": null
-  }
+  },
+  "processed_test_sha256": "b201f8f7a492931aa2dac01509206518e6724d04155b5ba85237b13f261d5be6"
 }

@@ -47,10 +47,10 @@ We also run two **diagnostic experiments** that need no extra training:
 
 | Role | Owns | Main deliverables | Owner |
 |---|---|---|---|
-| **R1: Data & Evaluation** | `src/data/`, `src/eval/`, `src/analysis/` | NFL subset, splits, official evaluation, significance tests, tables, **gold test-set annotation**, report §Data/§Setup | _TBD_ |
-| **R2: Neural Models** | `src/baseline/` | Systems A and B (training + predictions), report §Related Work | _TBD_ |
-| **R3: Event Extraction** | `src/extraction/` | Extractor, record schema, serializer, dev gold mini-set, extraction P/R/F1, report §Methods (extraction) | _TBD_ |
-| **R4: Question Parsing & Execution** | `src/qa/` | Parser, executor, router (System C), coverage analysis, report §Methods (QA) | _TBD_ |
+| **R1: Data & Evaluation** | `src/data/`, `src/eval/`, `src/analysis/` | NFL subset, splits, official evaluation, significance tests, tables, **gold test-set annotation**, report §Data/§Setup | Tam Le Nguyen |
+| **R2: Neural Models** | `src/baseline/` | Systems A and B (training + predictions), report §Related Work |  Wenwei Xu |
+| **R3: Event Extraction** | `src/extraction/` | Extractor, record schema, serializer, dev gold mini-set, extraction P/R/F1, report §Methods (extraction) | Zayd Patel |
+| **R4: Question Parsing & Execution** | `src/qa/` | Parser, executor, router (System C), coverage analysis, report §Methods (QA) | Padmanaban Saravanan |
 | **All** | `annotations/`, `report/` | Question categorization (with κ), error analysis, Results/Analysis | Everyone |
 
 > [!IMPORTANT]
