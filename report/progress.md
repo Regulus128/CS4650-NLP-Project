@@ -48,11 +48,11 @@ Named owners remain unassigned in the plan.
 | Task | State | Evidence / next action | Dependencies for completion |
 |---|---|---|---|
 | R3.1 Schema + serializer | Complete | Shared dataclass and serializer in src/extraction | Used by R1’s validator, R2’s System B and R4’s executor |
-| R3.2 Dev gold | In progress (draft available) | 10 internal-dev passages, 72 assistant-annotated plays in annotations/gold_events_dev.jsonl | Independent human review outstanding |
+| R3.2 Dev gold | Complete with targeted human review | All 72 events across 10 passages passed structural validation after expanding 11 evidence spans | R3 approved the AI review and resolved ambiguous cases. See [review details](extraction.md). |
 | R3.3 Extractor v1 | Complete | Patterns, quarter tracking and train-derived tests | Available locally |
 | R3.4 Train/dev records | Complete | 2,663 train and 296 dev passage rows; generation commands in report/extraction.md | Used for System B and the initial C dev run |
-| R3.5 Extraction eval | Complete (dev draft) | 39 matches, 41 predictions, 72 references; dev F1 0.6903 | Re-score if annotations change |
-| R3.6 Extractor v2 | Waiting | Dev metrics available | Await extraction-labeled R4.5 cases. R1 also reported a trailing-quarter issue on synthetic text before test annotation. |
+| R3.5 Extraction eval | Complete | Dev F1 rose from 0.6903 to 0.9859 on the same 10 tuning passages | See [extraction report](extraction.md) |
+| R3.6 Extractor v2 | R4 cases reviewed, awaiting rerun | Replayed 107 extraction questions. Generated 1,229 events for 296 passages. Repository System C gained 55 net exact matches. | Share the local R3 handoff with R1/R4 and check regressions on the latest router before freeze |
 | R3 report draft | Complete | [Extraction methods and dev evaluation](extraction.md) | Update after v2 and freeze |
 | R3.7 Test records | Waiting | Use tagged extractor without code changes | F |
 | R3.8 Test extraction metrics | Waiting | Send metric JSON to R1 | R3.7, G |
@@ -65,7 +65,7 @@ Named owners remain unassigned in the plan.
 | R4.2 Parser | Complete (core parser) | T1–T7, unsupported-question tests and three examples per template in `tests/qa`. Matched 488 of 4,146 internal-dev questions. | R4.5 owns any revisions from dev errors |
 | R4.3 Executor | Complete | `src/qa/executor.py` uses R3's `EventRecord` schema. Hand-written record tests cover core operations and abstentions | Compare tie handling on dev during R4.5 |
 | R4.4 Router + C_dev | Complete | Generated `outputs/predictions/C_dev.jsonl` using the delivered A fallback and v1 dev records. Verified fallback answers on all 3,860 abstentions. | R4.5 can start with these predictions and per-template tables. |
-| R4.5 Dev error loop | In progress (queue ready) | R1 reproduced C and prepared 136 routed errors with paired A/C results. | R4 to label errors in `outputs/c_dev_errors.jsonl`, send extraction cases to R3 and select the final policy |
+| R4.5 Dev error loop | In progress (queue ready) | R1 reproduced C and prepared 136 routed errors with paired A/C results. | R4 supplied both labeled reviews. Rerun with v2 and select the final policy |
 | R4 report drafts | Not reported | Intro/hypotheses and QA Methods not supplied | Intro can start now; Methods uses R4.4 |
 | R4.6 C_test | Waiting | Generate once from tagged code with A_test fallback | F, A_test from R2.6, R3.7 |
 | R4.7 Oracles | Waiting | Send C-oracle and router-oracle artifacts to R1 | R4.6, G |
@@ -104,7 +104,7 @@ and validation output identify the file R1 approved on December 10.
 ## Next handoffs
 
 1. **R2** — verify the two directory digests below on the machine holding the weights and return the output to R1 for F. Preserve each checkpoint and its parent `run_config.json`.
-2. **R3** — review the dev annotations. Use the extraction-labeled cases from R4 to prioritize v2, then regenerate dev records for the routing comparison.
+2. **R3** — share the prepared v2 handoff with R1 and R4. Review remaining errors after the latest routing comparison.
 3. **R1 → R4** — share the routed error queue, paired dev tables and train template statistics. R4 labels the 136 cases, sends extraction errors to R3 and selects the policy on dev. The queue and records can also be [regenerated from the dev inputs](../README.md#reproduce-the-r1-internal-dev-handoff).
 4. **R1** — repeat the dev tables after policy selection and include the approved gold digest in the freeze tag or manifest per §6.
 
