@@ -1,4 +1,5 @@
 """Reproduce the R1 internal-dev analysis from the delivered A/B/C predictions."""
+import argparse
 import json
 from collections import Counter
 from pathlib import Path
@@ -40,6 +41,11 @@ def audit_predictions(gold, predictions):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--enabled-templates", nargs="*", choices=[f"T{i}" for i in range(1, 8)],
+                        help="Use the same template IDs as the router for replay and oracle evaluation")
+    args = parser.parse_args()
+    enabled = None if args.enabled_templates is None else set(args.enabled_templates)
     data = Path("data/processed")
     out = Path("outputs/dev_audit")
     paths = {"questions": data / "dev.jsonl", "records": data / "records_dev.jsonl",
@@ -56,7 +62,7 @@ def main():
     if records.keys() != {row["passage_id"] for row in gold}:
         raise ValueError("Dev records do not cover the dev passage set")
     for row in gold:
-        replay = route_row(row, records[row["passage_id"]], fallback)
+        replay = route_row(row, records[row["passage_id"]], fallback, enabled)
         delivered = indexed["C"][row["query_id"]]
         if any(key not in delivered or delivered[key] != value for key, value in replay.items()):
             raise ValueError("C_dev differs from the current router and input files")
@@ -64,11 +70,12 @@ def main():
     annotated = load_records(paths["annotations"])
     if not annotated or annotated.keys() - records.keys():
         raise ValueError("Oracle annotations must identify internal-dev passages")
-    oracle = [route_row(row, annotated[row["passage_id"]], fallback) for row in gold
+    oracle = [route_row(row, annotated[row["passage_id"]], fallback, enabled) for row in gold
               if row["passage_id"] in annotated]
     tables = build_tables(gold, predictions,
                           data_stats=json.loads(paths["data_stats"].read_text()),
                           extraction=json.loads(paths["extraction"].read_text()), oracle=oracle)
+    tables["enabled_templates"] = sorted(enabled) if enabled is not None else None
     tables["split"] = "internal dev"
     tables["input_sha256"] = {k: sha256(v) for k, v in paths.items()}
     tables["oracle_passages"] = len(annotated)

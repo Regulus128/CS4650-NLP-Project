@@ -124,9 +124,20 @@ was 9.13e−13 in both comparisons because every fallback preserved A’s answer
 To rehearse the oracle analysis, we reran the same router with R3’s dev event
 annotations on all 166 questions belonging to those ten passages. EM/F1 rose
 from 43.37/48.72 with extracted records to 44.58/49.92 with annotated records.
-This small, assistant-annotated dev sample is awaiting human review. The
+This small, assistant-annotated dev sample subsequently received targeted review by R3. The
 full-dev router-oracle upper bound was 45.66 EM and 50.07 F1. The final
 hypothesis tests use the held-out split after F.
+
+## Final pre-freeze System C comparison
+
+R1 reproduced all 4,146 delivered predictions with the merged router, R3’s
+final records and templates T1, T2, T3, T4 and T7 enabled. C routed 398
+questions, used A for the other 3,748 and scored 45.95 EM / 50.38 F1.
+Compared with A, C gained 49 exact matches and lost 21. The paired F1 gain
+was 0.69 points (95% interval 0.32 to 1.06). The policy was selected on this
+internal-dev split. The refreshed B delivery scored 45.13 EM / 49.58 F1, compared with
+45.30 EM / 49.77 F1 for B with v1 records. Across the same questions, 340
+predictions changed, gaining 61 exact matches and losing 68.
 
 ## Event-gold annotation provenance
 

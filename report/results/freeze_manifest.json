@@ -1,0 +1,65 @@
+{
+  "tag": "v-freeze",
+  "commit": null,
+  "prepared_on": "2026-12-11",
+  "checkpoints": {
+    "A": {
+      "path": "checkpoints/A/best",
+      "sha256": "7e2a063d85153d25605d83baf5dea71a6c1ac3b29f0f4f14b9c94707fdab7147",
+      "method": "sha256-path-map-v1",
+      "files": {
+        "config.json": "4194d8bc52cbc34549fefb1608ee3afa56da4ae035e0ea18828826e62cd2e067",
+        "generation_config.json": "9c1cae97df6b5ee4ef2ebed5414aa95202dbb7b230a1a54bb0267db0584d14bf",
+        "model.safetensors": "5e9defe3c92432436511e640029f327787c0556c1cb8a74f269ce3fa5302ce57",
+        "special_tokens_map.json": "055d2cd189e173efe881d87c1f91240b257ea627116badb8d119b28044ab5457",
+        "spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+        "tokenizer.json": "d3f992eaef464d35c6b77db5be74479b4049328e668e9a429145542aae5d9c40",
+        "tokenizer_config.json": "ebec6f5e199225165f77b5901749c00667ff54158c23fb4bea51f1898f134d99",
+        "training_args.bin": "c80ab6f1ab7648cff889ff60668a769a5f6ac03570667cfdb8be97194011deb4"
+      }
+    },
+    "B": {
+      "path": "checkpoints/B/best",
+      "sha256": "b8bf1bcbd4ffa984a3c9f93f1049a0ce9d59d955c03c52b4fabf8c047936ee45",
+      "method": "sha256-path-map-v1",
+      "files": {
+        "config.json": "4194d8bc52cbc34549fefb1608ee3afa56da4ae035e0ea18828826e62cd2e067",
+        "generation_config.json": "9c1cae97df6b5ee4ef2ebed5414aa95202dbb7b230a1a54bb0267db0584d14bf",
+        "model.safetensors": "f52580e2875ff3ac626e4031b3361c8b19c06855682bb73874a1ab3c9cb84532",
+        "special_tokens_map.json": "055d2cd189e173efe881d87c1f91240b257ea627116badb8d119b28044ab5457",
+        "spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+        "tokenizer.json": "d3f992eaef464d35c6b77db5be74479b4049328e668e9a429145542aae5d9c40",
+        "tokenizer_config.json": "ebec6f5e199225165f77b5901749c00667ff54158c23fb4bea51f1898f134d99",
+        "training_args.bin": "b4dc89363b8c59dd4e9629d91352c6f1e3445ed952daeff56db34045a1555118"
+      }
+    }
+  },
+  "checkpoint_provenance": "Directory digests derived from the per-file SHA-256 inventory supplied by R2. Weights reside on the training machine.",
+  "routing_policy": {
+    "enabled_templates": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T7"
+    ],
+    "fallback": "A"
+  },
+  "dev_input_sha256": {
+    "data/processed/dev.jsonl": "c8daf2a74e96cd86944f8cd7967fa196f77b6f6af6fd34e22e21966fc12b8527",
+    "data/processed/records_dev.jsonl": "bc74f669e7d65adeb20c622be44aeb7fed51cd05b5b94fd8478ebe3ed1c19171",
+    "annotations/gold_events_dev.jsonl": "fd9b530a617a97447db58fd1a1fcad26992a0d6f5cd5a91b9afe975af70c7c19",
+    "outputs/data_stats.json": "2171a31b8e56705241424d4e3d310d162cf1f7f8e05af8b5aac76e5e539f9afa",
+    "outputs/extraction_metrics_dev.json": "7e88f5c9d8d9a1f0e490f148bd8b5ab939574a16f38197c5fc8f0149f0ab9d54",
+    "outputs/predictions/A_dev.jsonl": "085d956c4ed5c14c90dbc68da7545458b153ac7345700119144fbb50482fd169",
+    "outputs/predictions/B_dev.jsonl": "a1ebf94e6935a2efdc70bdd6550a03b0bb7b63122728d7a387e1489722e39df4",
+    "outputs/predictions/C_dev.jsonl": "12208a25b017f08bf7e322ed7bfdef634f551c3da68e6c230a3a0a21d3e99484"
+  },
+  "records_test_sha256": null,
+  "gold_events_test_sha256": "4881b402c03fbc9117c1ee5ae34e1f382a12eb0641880c50b8885873479d74bf",
+  "predictions_sha256": {
+    "A_test": null,
+    "B_test": null,
+    "C_test": null
+  }
+}

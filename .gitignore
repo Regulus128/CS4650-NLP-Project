@@ -2,8 +2,12 @@
 /data/
 /checkpoints/
 /outputs/
-/A_dev.jsonl
-/B_dev.jsonl
+# Team handoffs sometimes arrive at the repository root before filing.
+/[ABC]_dev.jsonl
+/B_dev_v2.jsonl
+/[ABC]_test.jsonl
+/tables.md
+/R3_dev_records/
 /R2_training_results/
 /R2_checkpoint_hashes.csv
 
@@ -16,6 +20,7 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Local credentials
+/.aws/
 .env
 .env.*
 !.env.example

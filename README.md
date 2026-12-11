@@ -114,7 +114,7 @@ from R3's event records and R2's System A predictions, run the router.
 python -m src.qa.router --questions data/processed/dev.jsonl \
   --records data/processed/records_dev.jsonl \
   --fallback outputs/predictions/A_dev.jsonl \
-  --output outputs/predictions/C_dev.jsonl
+  --enabled-templates T1 T2 T3 T4 T7 --output outputs/predictions/C_dev.jsonl
 ```
 
 Omit `--fallback` for a symbolic-only smoke run. Abstentions then produce an
@@ -196,8 +196,8 @@ python -m src.extraction.eval_extraction --split dev \
   > outputs/extraction_metrics_dev.json
 python -m src.qa.router --questions data/processed/dev.jsonl \
   --records data/processed/records_dev.jsonl --fallback outputs/predictions/A_dev.jsonl \
-  --output outputs/predictions/C_dev.jsonl
-python -m src.analysis.dev_audit
+  --enabled-templates T1 T2 T3 T4 T7 --output outputs/predictions/C_dev.jsonl
+python -m src.analysis.dev_audit --enabled-templates T1 T2 T3 T4 T7
 ```
 
 The audit replays every routing decision and verifies all fallback answers.
