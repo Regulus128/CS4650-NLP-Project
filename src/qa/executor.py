@@ -18,30 +18,41 @@ def filter_events(
     quarter = filters.get("quarter")
     lower, upper = filters.get("yards_min"), filters.get("yards_max")
     player = filters.get("player")
+    ambiguous_alias = None
     if player is not None:
         name = normalize_name(player["name"])
+        surname = name.rsplit(" ", 1)[-1]
+        names = {normalize_name(getattr(event, player["field"]) or "") for event in candidates}
+        full_names = {value for value in names if value.endswith(f" {surname}")}
+        player_names = {name}
         if " " not in name:
-            names = {normalize_name(value) for event in candidates
-                     if (value := getattr(event, player["field"])) and value.strip()}
-            matches = {value for value in names if value.split()[-1] == name}
-            if len(matches) > 1:
+            if len(full_names) > 1:
                 return [], "unsupported"
-            name = next(iter(matches), name)
+            player_names.update(full_names)
+        elif full_names == {name}:
+            player_names.add(surname)
+        else:
+            ambiguous_alias = surname
 
     selected = []
     for event in candidates:
         checks = []
         if quarter is not None:
             checks.append(None if event.quarter is None else event.quarter in quarter)
-        if player is not None:
-            value = getattr(event, player["field"])
-            checks.append(None if not value else normalize_name(value) == name)
         if lower is not None:
             checks.append(None if event.yards is None else event.yards >= lower)
         if upper is not None:
             checks.append(None if event.yards is None else event.yards <= upper)
         if False in checks:
             continue
+        if player is not None:
+            value = normalize_name(getattr(event, player["field"]) or "")
+            if value == ambiguous_alias:
+                return [], "unsupported"
+            if value and value not in player_names:
+                continue
+            if not value:
+                checks.append(None)
         if None in checks:
             return [], "missing_field"
         selected.append(event)

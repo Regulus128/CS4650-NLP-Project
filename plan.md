@@ -291,7 +291,7 @@ Unknown → `null`. **Never guess.**
  "routed": true, "program": {...}, "abstain_reason": null, "template_id": "T2"}
 ```
 - `prediction` is always a **list of strings**.
-- `abstain_reason` ∈ `no_parse | no_records | missing_field | tie | unsupported`.
+- `abstain_reason` ∈ `no_parse | no_records | missing_field | tie | unsupported | template_disabled`.
 - `template_id` (System C only): the §5 R4.1 template number that matched (`"T1"`…`"T10"`). It is set whenever the parser matched, even if the executor then abstained, and is `null` when nothing matched. R1's per-template table (§8, table 5) depends on it.
 
 ---
@@ -441,7 +441,7 @@ Each pattern gets at least one positive and one negative pytest case drawn from 
 
 **R4.5 Dev error loop**
 - Log routed dev errors to `outputs/c_dev_errors.jsonl` with labels `extraction` (→ R3), `parse`, `exec`, or `gold_noise`.
-- **Routing policy:** disable any template whose routed dev accuracy is below A's on the same questions. This is decided on dev only.
+- **Routing policy:** disable any template whose routed dev accuracy is below A's on the same questions. This is decided on dev only. Pass the chosen IDs explicitly with `--enabled-templates` when running the frozen policy.
 
 **R4.6 Test run (after the freeze)**
 - **C_test:** run the router from the `v-freeze` tag on `records_test.jsonl`, with `A_test.jsonl` as the fallback. Generate it once.

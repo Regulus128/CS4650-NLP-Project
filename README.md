@@ -118,7 +118,12 @@ python -m src.qa.router --questions data/processed/dev.jsonl \
 ```
 
 Omit `--fallback` for a symbolic-only smoke run. Abstentions then produce an
-empty prediction list. The router prints the routing rate and abstention counts.
+empty prediction list. A supplied fallback must contain exactly the question
+split's `query_id` set. The router prints the routing rate and abstention counts.
+Omit `--enabled-templates` to evaluate all implemented templates. Pass
+`--enabled-templates T7` to let only T7 override A, or pass the flag without IDs
+to disable every symbolic override. Disabled matches retain their `program`
+and `template_id` and report `abstain_reason: "template_disabled"`.
 Use `python -m pytest -q tests/qa` to check the parser, executor, and integration
 with the extractor on synthetic data.
 
