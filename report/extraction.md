@@ -65,3 +65,9 @@ After the data preparation step in the README, run:
     python -m pytest -q
 
 The metrics file can be passed directly to make_tables.py with --extraction-metrics. Keep the original v1 training records for reproducing System B. The optional train command above writes a separate v2 file.
+
+## Final dev records
+
+296 passages, 1,231 events. SHA-256 bc74f669e7d65adeb20c622be44aeb7fed51cd05b5b94fd8478ebe3ed1c19171
+
+Relative to 6d062ff, two passages changed. Added Jed Collins's Q2 1-yard rushing touchdown (nfl_2261) and Prater's Q4 48-yard field goal (nfl_2745). The 43-yard attempt was void. R4's reported 90/107 and 45.90 EM / 50.33 F1 apply to the previous records. Regenerate C_dev using the attached records before the final dev evaluation.

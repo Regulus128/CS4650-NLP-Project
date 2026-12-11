@@ -53,6 +53,7 @@ def player(name):
 def extract(passage_id, text):
     events = []
     quarter = None
+    prior_sentence = ""
     for index, (offset, sentence) in enumerate(sentences(text)):
         markers = []
         for match in PERIOD.finditer(sentence):
@@ -75,6 +76,20 @@ def extract(passage_id, text):
             if re.match(r"\s+(?:was |that was )?(?:called back|nullified|overturned|blocked|missed|no good|attempt\b)\b",
                         sentence[stop:], re.I):
                 continue
+            period_after_summary = None
+            if kind == "kick_retry":
+                if "field goal" not in prior_sentence.lower() or not re.search(
+                        rf"\b{re.escape(fields['scorer'])}\b", prior_sentence):
+                    continue
+                kind = "fg"
+            if kind == "run_in_summary":
+                # Require both a scoring summary and independent rushing-TD evidence.
+                if not re.search(r"rushed for [\d,]+ yards with (?:2|two) touchdowns", text, re.I):
+                    continue
+                boundary = re.search(r"end(?:ed)? the (first|second|third) quarter", prior_sentence, re.I)
+                if boundary:
+                    period_after_summary = QUARTERS[boundary[1].lower()] + 1
+                kind = "rush_td"
             evidence_start = offset + start
             if kind == "pass_follow":
                 if not previous or previous.event_type != "pass_td" or not previous.passer:
@@ -95,7 +110,7 @@ def extract(passage_id, text):
                 fields["scorer"] = events[-1].scorer
                 evidence_start = events[-1].char_span[0]
             end = stop
-            period = quarter
+            period = period_after_summary or quarter
             for pos, value in markers:
                 if pos <= cue or (pos >= end and re.fullmatch(
                         r",?\s+(?:early |late )?(?:in|during|of)(?: the)?\s+", sentence[end:pos], re.I)):
@@ -114,6 +129,7 @@ def extract(passage_id, text):
                     player(fields.get("passer")), yards, text[evidence_start:offset + end],
                 )
                 events.append(previous)
+        prior_sentence = sentence
         if markers:
             quarter = markers[-1][1]
     return events

@@ -52,7 +52,7 @@ Named owners remain unassigned in the plan.
 | R3.3 Extractor v1 | Complete | Patterns, quarter tracking and train-derived tests | Available locally |
 | R3.4 Train/dev records | Complete | 2,663 train and 296 dev passage rows; generation commands in report/extraction.md | Used for System B and the initial C dev run |
 | R3.5 Extraction eval | Complete | Dev F1 rose from 0.6903 to 0.9859 on the same 10 tuning passages | See [extraction report](extraction.md) |
-| R3.6 Extractor v2 | R4 cases reviewed, awaiting rerun | Replayed 107 extraction questions. Generated 1,229 events for 296 passages. Repository System C gained 55 net exact matches. | Share the local R3 handoff with R1/R4 and check regressions on the latest router before freeze |
+| R3.6 Extractor v2 | Final dev records prepared | 1,231 events after the final two reviewed additions. See the digest in the extraction report. | R4 regenerates C_dev before R1 runs the freeze evaluation |
 | R3 report draft | Complete | [Extraction methods and dev evaluation](extraction.md) | Update after v2 and freeze |
 | R3.7 Test records | Waiting | Use tagged extractor without code changes | F |
 | R3.8 Test extraction metrics | Waiting | Send metric JSON to R1 | R3.7, G |

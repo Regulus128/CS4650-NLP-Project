@@ -23,6 +23,8 @@ MAKE = (r"(?:kicked|kicking|made|making|nailed|nailing|booted|booting|got|gettin
         rf"got (?:the )?(?:{TOKEN}) closer with)")
 FG_START = rf"{S}(?: (?:then )?{MAKE}|['’]s?) (?:(?:the |a )?(?:game-winning|game-tying|go-ahead|another) )?"
 RULES = [
+    ("kick_retry", rf"{S} (?:then )?(?:nailed|made|converted) (?:a |the )?(?P<yards>\d+)-yarder (?:as time expired|for the win)"),
+    ("run_in_summary", rf"with a {S} {DIST} run and a field goal, but [^,.]+ would score"),
     ("fg_list", rf"(?P<distances>{LIST}) field goals? (?:by|from) {ROLE}{S}{END}"),
     ("fg", rf"scored with (?:another |a ){S} field goal"),
     ("pass_td", rf"{P} (?:answered|responded|countered) with {DIST} {TD} pass to {ROLE}{S}{END}"),

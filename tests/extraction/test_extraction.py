@@ -154,3 +154,19 @@ def test_second_half_restart_and_omitted_kicker_distance():
     events = extract("example", text)
     assert [e.quarter for e in events] == [2, 3, 3]
     assert events[-1].yards is None
+
+
+def test_retry_after_void_field_goal():
+    text = ("In the fourth quarter, Bell missed a 43-yard field goal attempt after a whistle. "
+            "Bell then nailed a 48-yarder as time expired.")
+    event, = extract("retry", text)
+    assert (event.event_type, event.scorer, event.yards, event.quarter) == ("fg", "Bell", 48, 4)
+    assert not extract("retry", text.split(". ")[1])
+
+
+def test_rush_in_scoring_summary_after_quarter_ends():
+    text = ("They end the first quarter 21-0. They would continue with a Sam Bell 1-yard run "
+            "and a field goal, but the visitors would score. The hosts rushed for 100 yards with 2 touchdowns.")
+    event, = extract("summary", text)
+    assert (event.event_type, event.scorer, event.yards, event.quarter) == ("rush_td", "Sam Bell", 1, 2)
+    assert not extract("summary", text.split(" The hosts")[0])
