@@ -1,0 +1,25 @@
+{
+  "n": 2796,
+  "direction": "second system minus first system",
+  "units": "percentage points",
+  "f1_difference": -0.1337625178826896,
+  "f1_ci95": [
+    -1.3673193848354794,
+    1.0450912017167377
+  ],
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 42,
+    "unit": "question",
+    "method": "paired percentile"
+  },
+  "mcnemar": {
+    "a_only_correct": 165,
+    "b_only_correct": 157,
+    "p_value": 0.6965301132098035
+  },
+  "missing_predictions": {
+    "a": 0,
+    "b": 0
+  }
+}

@@ -55,12 +55,12 @@
     "outputs/predictions/B_dev.jsonl": "a1ebf94e6935a2efdc70bdd6550a03b0bb7b63122728d7a387e1489722e39df4",
     "outputs/predictions/C_dev.jsonl": "12208a25b017f08bf7e322ed7bfdef634f551c3da68e6c230a3a0a21d3e99484"
   },
-  "records_test_sha256": null,
+  "records_test_sha256": "0b3e13b7ff87896f2a12ab5bf8c657b3f7709e43294005e23556403ac6042ef1",
   "gold_events_test_sha256": "4881b402c03fbc9117c1ee5ae34e1f382a12eb0641880c50b8885873479d74bf",
   "predictions_sha256": {
-    "A_test": null,
-    "B_test": null,
-    "C_test": null
+    "A_test": "c1789839efeb23f143448667f49661f03a0f13bc1a6f65e9a89dd89dca8115ad",
+    "B_test": "7357162905bd58bda74610eb0a9689226d2b5e3b0700f07ca737e3423d48dc00",
+    "C_test": "be21ac403ea95459212a626596b2b73079b3fa28a3f409c6d8542ab4b7706fa6"
   },
   "processed_test_sha256": "b201f8f7a492931aa2dac01509206518e6724d04155b5ba85237b13f261d5be6"
 }

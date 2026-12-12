@@ -1,0 +1,825 @@
+{
+  "metric_scale": "EM/F1 percent; coverage/routing fractions; CI differences percentage points",
+  "systems": [
+    "A",
+    "B",
+    "C"
+  ],
+  "tables": {
+    "1_data": {
+      "rows": [
+        {
+          "split": "train",
+          "passages": 2663,
+          "questions": 37432,
+          "disambiguated_query_ids": 0,
+          "answer_types": {
+            "date": 3,
+            "number": 23410,
+            "span": 11797,
+            "spans": 2222
+          }
+        },
+        {
+          "split": "dev",
+          "passages": 296,
+          "questions": 4146,
+          "disambiguated_query_ids": 0,
+          "answer_types": {
+            "number": 2590,
+            "span": 1295,
+            "spans": 261
+          }
+        },
+        {
+          "split": "test",
+          "passages": 188,
+          "questions": 2796,
+          "disambiguated_query_ids": 1,
+          "answer_types": {
+            "number": 1788,
+            "span": 897,
+            "spans": 111
+          }
+        }
+      ]
+    },
+    "2_main": {
+      "rows": [
+        {
+          "system": "A",
+          "n": 2796,
+          "em": 57.61802575107296,
+          "f1": 59.185264663805434,
+          "significance_vs_A": null
+        },
+        {
+          "system": "B",
+          "n": 2796,
+          "em": 57.33190271816881,
+          "f1": 59.05150214592275,
+          "significance_vs_A": {
+            "n": 2796,
+            "direction": "second system minus first system",
+            "units": "percentage points",
+            "f1_difference": -0.1337625178826896,
+            "f1_ci95": [
+              -1.3673193848354794,
+              1.0450912017167377
+            ],
+            "bootstrap": {
+              "resamples": 10000,
+              "seed": 42,
+              "unit": "question",
+              "method": "paired percentile"
+            },
+            "mcnemar": {
+              "a_only_correct": 165,
+              "b_only_correct": 157,
+              "p_value": 0.6965301132098035
+            }
+          }
+        },
+        {
+          "system": "C",
+          "n": 2796,
+          "em": 57.04577968526466,
+          "f1": 58.62339055793991,
+          "significance_vs_A": {
+            "n": 2796,
+            "direction": "second system minus first system",
+            "units": "percentage points",
+            "f1_difference": -0.5618741058655222,
+            "f1_ci95": [
+              -1.1974248927038627,
+              0.05186874105865506
+            ],
+            "bootstrap": {
+              "resamples": 10000,
+              "seed": 42,
+              "unit": "question",
+              "method": "paired percentile"
+            },
+            "mcnemar": {
+              "a_only_correct": 50,
+              "b_only_correct": 34,
+              "p_value": 0.10113634213880449
+            }
+          }
+        }
+      ]
+    },
+    "3_routed": {
+      "routing_rate": 0.11552217453505007,
+      "rows": [
+        {
+          "system": "A",
+          "n": 323,
+          "em": 84.52012383900929,
+          "f1": 85.62229102167183,
+          "significance_vs_A": null
+        },
+        {
+          "system": "B",
+          "n": 323,
+          "em": 83.90092879256966,
+          "f1": 84.52321981424149,
+          "significance_vs_A": {
+            "n": 323,
+            "direction": "second system minus first system",
+            "units": "percentage points",
+            "f1_difference": -1.0990712074303406,
+            "f1_ci95": [
+              -4.281733746130031,
+              2.0960526315789463
+            ],
+            "bootstrap": {
+              "resamples": 10000,
+              "seed": 42,
+              "unit": "question",
+              "method": "paired percentile"
+            },
+            "mcnemar": {
+              "a_only_correct": 16,
+              "b_only_correct": 14,
+              "p_value": 0.8555355519056321
+            }
+          }
+        },
+        {
+          "system": "C",
+          "n": 323,
+          "em": 79.56656346749226,
+          "f1": 80.75851393188856,
+          "significance_vs_A": {
+            "n": 323,
+            "direction": "second system minus first system",
+            "units": "percentage points",
+            "f1_difference": -4.863777089783282,
+            "f1_ci95": [
+              -10.18893188854489,
+              0.4428018575851381
+            ],
+            "bootstrap": {
+              "resamples": 10000,
+              "seed": 42,
+              "unit": "question",
+              "method": "paired percentile"
+            },
+            "mcnemar": {
+              "a_only_correct": 50,
+              "b_only_correct": 34,
+              "p_value": 0.10113634213880449
+            }
+          }
+        }
+      ]
+    },
+    "4_categories": {
+      "manual_status": "pending: adjudicated category CSV",
+      "rows": [
+        {
+          "label_source": "heuristic",
+          "system": "A",
+          "category": "arithmetic",
+          "n": 305,
+          "em": 16.721311475409838,
+          "f1": 16.84262295081967
+        },
+        {
+          "label_source": "heuristic",
+          "system": "A",
+          "category": "compare/superlative",
+          "n": 747,
+          "em": 76.03748326639892,
+          "f1": 77.93842034805891
+        },
+        {
+          "label_source": "heuristic",
+          "system": "A",
+          "category": "count",
+          "n": 640,
+          "em": 62.34375,
+          "f1": 62.3765625
+        },
+        {
+          "label_source": "heuristic",
+          "system": "A",
+          "category": "lookup",
+          "n": 642,
+          "em": 57.00934579439252,
+          "f1": 59.6588785046729
+        },
+        {
+          "label_source": "heuristic",
+          "system": "A",
+          "category": "multi-step",
+          "n": 141,
+          "em": 4.25531914893617,
+          "f1": 4.702127659574468
+        },
+        {
+          "label_source": "heuristic",
+          "system": "A",
+          "category": "ordering",
+          "n": 270,
+          "em": 73.33333333333333,
+          "f1": 74.11851851851851
+        },
+        {
+          "label_source": "heuristic",
+          "system": "A",
+          "category": "other",
+          "n": 51,
+          "em": 45.09803921568628,
+          "f1": 63.294117647058826
+        },
+        {
+          "label_source": "heuristic",
+          "system": "B",
+          "category": "arithmetic",
+          "n": 305,
+          "em": 15.081967213114755,
+          "f1": 15.40655737704918
+        },
+        {
+          "label_source": "heuristic",
+          "system": "B",
+          "category": "compare/superlative",
+          "n": 747,
+          "em": 77.37617135207496,
+          "f1": 79.095046854083
+        },
+        {
+          "label_source": "heuristic",
+          "system": "B",
+          "category": "count",
+          "n": 640,
+          "em": 61.5625,
+          "f1": 61.58125
+        },
+        {
+          "label_source": "heuristic",
+          "system": "B",
+          "category": "lookup",
+          "n": 642,
+          "em": 56.85358255451713,
+          "f1": 59.700934579439256
+        },
+        {
+          "label_source": "heuristic",
+          "system": "B",
+          "category": "multi-step",
+          "n": 141,
+          "em": 3.5460992907801416,
+          "f1": 3.801418439716312
+        },
+        {
+          "label_source": "heuristic",
+          "system": "B",
+          "category": "ordering",
+          "n": 270,
+          "em": 73.33333333333333,
+          "f1": 74.61851851851851
+        },
+        {
+          "label_source": "heuristic",
+          "system": "B",
+          "category": "other",
+          "n": 51,
+          "em": 33.333333333333336,
+          "f1": 56.90196078431372
+        },
+        {
+          "label_source": "heuristic",
+          "system": "C",
+          "category": "arithmetic",
+          "n": 305,
+          "em": 16.721311475409838,
+          "f1": 16.84262295081967
+        },
+        {
+          "label_source": "heuristic",
+          "system": "C",
+          "category": "compare/superlative",
+          "n": 747,
+          "em": 74.43105756358769,
+          "f1": 76.21419009370817
+        },
+        {
+          "label_source": "heuristic",
+          "system": "C",
+          "category": "count",
+          "n": 640,
+          "em": 62.8125,
+          "f1": 62.8453125
+        },
+        {
+          "label_source": "heuristic",
+          "system": "C",
+          "category": "lookup",
+          "n": 642,
+          "em": 57.00934579439252,
+          "f1": 59.6588785046729
+        },
+        {
+          "label_source": "heuristic",
+          "system": "C",
+          "category": "multi-step",
+          "n": 141,
+          "em": 4.25531914893617,
+          "f1": 4.702127659574468
+        },
+        {
+          "label_source": "heuristic",
+          "system": "C",
+          "category": "ordering",
+          "n": 270,
+          "em": 70.74074074074075,
+          "f1": 71.95925925925926
+        },
+        {
+          "label_source": "heuristic",
+          "system": "C",
+          "category": "other",
+          "n": 51,
+          "em": 45.09803921568628,
+          "f1": 63.294117647058826
+        }
+      ]
+    },
+    "5_templates": {
+      "status": "complete",
+      "scope": "matched includes executor abstentions; routed includes only C answers; coverage denominator is all gold questions",
+      "rows": [
+        {
+          "template_id": "T1",
+          "subset": "matched",
+          "system": "A",
+          "matched_n": 173,
+          "routed_n": 155,
+          "routing_rate_within_template": 0.8959537572254336,
+          "coverage": 0.06187410586552217,
+          "n": 173,
+          "em": 91.32947976878613,
+          "f1": 91.76300578034682
+        },
+        {
+          "template_id": "T1",
+          "subset": "matched",
+          "system": "B",
+          "matched_n": 173,
+          "routed_n": 155,
+          "routing_rate_within_template": 0.8959537572254336,
+          "coverage": 0.06187410586552217,
+          "n": 173,
+          "em": 91.90751445086705,
+          "f1": 92.29479768786126
+        },
+        {
+          "template_id": "T1",
+          "subset": "matched",
+          "system": "C",
+          "matched_n": 173,
+          "routed_n": 155,
+          "routing_rate_within_template": 0.8959537572254336,
+          "coverage": 0.06187410586552217,
+          "n": 173,
+          "em": 86.1271676300578,
+          "f1": 86.51445086705202
+        },
+        {
+          "template_id": "T1",
+          "subset": "routed",
+          "system": "A",
+          "matched_n": 173,
+          "routed_n": 155,
+          "routing_rate_within_template": 0.8959537572254336,
+          "coverage": 0.05543633762517883,
+          "n": 155,
+          "em": 90.3225806451613,
+          "f1": 90.80645161290323
+        },
+        {
+          "template_id": "T1",
+          "subset": "routed",
+          "system": "B",
+          "matched_n": 173,
+          "routed_n": 155,
+          "routing_rate_within_template": 0.8959537572254336,
+          "coverage": 0.05543633762517883,
+          "n": 155,
+          "em": 90.96774193548387,
+          "f1": 91.39999999999999
+        },
+        {
+          "template_id": "T1",
+          "subset": "routed",
+          "system": "C",
+          "matched_n": 173,
+          "routed_n": 155,
+          "routing_rate_within_template": 0.8959537572254336,
+          "coverage": 0.05543633762517883,
+          "n": 155,
+          "em": 84.51612903225806,
+          "f1": 84.94838709677418
+        },
+        {
+          "template_id": "T2",
+          "subset": "matched",
+          "system": "A",
+          "matched_n": 36,
+          "routed_n": 32,
+          "routing_rate_within_template": 0.8888888888888888,
+          "coverage": 0.012875536480686695,
+          "n": 36,
+          "em": 86.11111111111111,
+          "f1": 92.05555555555556
+        },
+        {
+          "template_id": "T2",
+          "subset": "matched",
+          "system": "B",
+          "matched_n": 36,
+          "routed_n": 32,
+          "routing_rate_within_template": 0.8888888888888888,
+          "coverage": 0.012875536480686695,
+          "n": 36,
+          "em": 88.88888888888889,
+          "f1": 90.75
+        },
+        {
+          "template_id": "T2",
+          "subset": "matched",
+          "system": "C",
+          "matched_n": 36,
+          "routed_n": 32,
+          "routing_rate_within_template": 0.8888888888888888,
+          "coverage": 0.012875536480686695,
+          "n": 36,
+          "em": 77.77777777777777,
+          "f1": 81.5
+        },
+        {
+          "template_id": "T2",
+          "subset": "routed",
+          "system": "A",
+          "matched_n": 36,
+          "routed_n": 32,
+          "routing_rate_within_template": 0.8888888888888888,
+          "coverage": 0.011444921316165951,
+          "n": 32,
+          "em": 84.375,
+          "f1": 91.0625
+        },
+        {
+          "template_id": "T2",
+          "subset": "routed",
+          "system": "B",
+          "matched_n": 36,
+          "routed_n": 32,
+          "routing_rate_within_template": 0.8888888888888888,
+          "coverage": 0.011444921316165951,
+          "n": 32,
+          "em": 87.5,
+          "f1": 89.59375
+        },
+        {
+          "template_id": "T2",
+          "subset": "routed",
+          "system": "C",
+          "matched_n": 36,
+          "routed_n": 32,
+          "routing_rate_within_template": 0.8888888888888888,
+          "coverage": 0.011444921316165951,
+          "n": 32,
+          "em": 75.0,
+          "f1": 79.1875
+        },
+        {
+          "template_id": "T3",
+          "subset": "matched",
+          "system": "A",
+          "matched_n": 43,
+          "routed_n": 37,
+          "routing_rate_within_template": 0.8604651162790697,
+          "coverage": 0.015379113018597998,
+          "n": 43,
+          "em": 88.37209302325581,
+          "f1": 89.93023255813954
+        },
+        {
+          "template_id": "T3",
+          "subset": "matched",
+          "system": "B",
+          "matched_n": 43,
+          "routed_n": 37,
+          "routing_rate_within_template": 0.8604651162790697,
+          "coverage": 0.015379113018597998,
+          "n": 43,
+          "em": 86.04651162790698,
+          "f1": 87.6046511627907
+        },
+        {
+          "template_id": "T3",
+          "subset": "matched",
+          "system": "C",
+          "matched_n": 43,
+          "routed_n": 37,
+          "routing_rate_within_template": 0.8604651162790697,
+          "coverage": 0.015379113018597998,
+          "n": 43,
+          "em": 72.09302325581395,
+          "f1": 76.37209302325583
+        },
+        {
+          "template_id": "T3",
+          "subset": "routed",
+          "system": "A",
+          "matched_n": 43,
+          "routed_n": 37,
+          "routing_rate_within_template": 0.8604651162790697,
+          "coverage": 0.013233190271816882,
+          "n": 37,
+          "em": 86.48648648648648,
+          "f1": 88.29729729729729
+        },
+        {
+          "template_id": "T3",
+          "subset": "routed",
+          "system": "B",
+          "matched_n": 43,
+          "routed_n": 37,
+          "routing_rate_within_template": 0.8604651162790697,
+          "coverage": 0.013233190271816882,
+          "n": 37,
+          "em": 83.78378378378379,
+          "f1": 85.5945945945946
+        },
+        {
+          "template_id": "T3",
+          "subset": "routed",
+          "system": "C",
+          "matched_n": 43,
+          "routed_n": 37,
+          "routing_rate_within_template": 0.8604651162790697,
+          "coverage": 0.013233190271816882,
+          "n": 37,
+          "em": 67.56756756756756,
+          "f1": 72.54054054054055
+        },
+        {
+          "template_id": "T4",
+          "subset": "matched",
+          "system": "A",
+          "matched_n": 189,
+          "routed_n": 90,
+          "routing_rate_within_template": 0.47619047619047616,
+          "coverage": 0.06759656652360516,
+          "n": 189,
+          "em": 72.48677248677248,
+          "f1": 72.48677248677248
+        },
+        {
+          "template_id": "T4",
+          "subset": "matched",
+          "system": "B",
+          "matched_n": 189,
+          "routed_n": 90,
+          "routing_rate_within_template": 0.47619047619047616,
+          "coverage": 0.06759656652360516,
+          "n": 189,
+          "em": 69.31216931216932,
+          "f1": 69.31216931216932
+        },
+        {
+          "template_id": "T4",
+          "subset": "matched",
+          "system": "C",
+          "matched_n": 189,
+          "routed_n": 90,
+          "routing_rate_within_template": 0.47619047619047616,
+          "coverage": 0.06759656652360516,
+          "n": 189,
+          "em": 74.60317460317461,
+          "f1": 74.60317460317461
+        },
+        {
+          "template_id": "T4",
+          "subset": "routed",
+          "system": "A",
+          "matched_n": 189,
+          "routed_n": 90,
+          "routing_rate_within_template": 0.47619047619047616,
+          "coverage": 0.032188841201716736,
+          "n": 90,
+          "em": 77.77777777777777,
+          "f1": 77.77777777777777
+        },
+        {
+          "template_id": "T4",
+          "subset": "routed",
+          "system": "B",
+          "matched_n": 189,
+          "routed_n": 90,
+          "routing_rate_within_template": 0.47619047619047616,
+          "coverage": 0.032188841201716736,
+          "n": 90,
+          "em": 74.44444444444444,
+          "f1": 74.44444444444444
+        },
+        {
+          "template_id": "T4",
+          "subset": "routed",
+          "system": "C",
+          "matched_n": 189,
+          "routed_n": 90,
+          "routing_rate_within_template": 0.47619047619047616,
+          "coverage": 0.032188841201716736,
+          "n": 90,
+          "em": 82.22222222222223,
+          "f1": 82.22222222222223
+        },
+        {
+          "template_id": "T5",
+          "subset": "matched",
+          "system": "A",
+          "matched_n": 6,
+          "routed_n": 0,
+          "routing_rate_within_template": 0.0,
+          "coverage": 0.002145922746781116,
+          "n": 6,
+          "em": 66.66666666666667,
+          "f1": 66.66666666666667
+        },
+        {
+          "template_id": "T5",
+          "subset": "matched",
+          "system": "B",
+          "matched_n": 6,
+          "routed_n": 0,
+          "routing_rate_within_template": 0.0,
+          "coverage": 0.002145922746781116,
+          "n": 6,
+          "em": 50.0,
+          "f1": 50.0
+        },
+        {
+          "template_id": "T5",
+          "subset": "matched",
+          "system": "C",
+          "matched_n": 6,
+          "routed_n": 0,
+          "routing_rate_within_template": 0.0,
+          "coverage": 0.002145922746781116,
+          "n": 6,
+          "em": 66.66666666666667,
+          "f1": 66.66666666666667
+        },
+        {
+          "template_id": "T5",
+          "subset": "routed",
+          "system": "A",
+          "matched_n": 6,
+          "routed_n": 0,
+          "routing_rate_within_template": 0.0,
+          "coverage": 0.0,
+          "n": 0,
+          "em": null,
+          "f1": null
+        },
+        {
+          "template_id": "T5",
+          "subset": "routed",
+          "system": "B",
+          "matched_n": 6,
+          "routed_n": 0,
+          "routing_rate_within_template": 0.0,
+          "coverage": 0.0,
+          "n": 0,
+          "em": null,
+          "f1": null
+        },
+        {
+          "template_id": "T5",
+          "subset": "routed",
+          "system": "C",
+          "matched_n": 6,
+          "routed_n": 0,
+          "routing_rate_within_template": 0.0,
+          "coverage": 0.0,
+          "n": 0,
+          "em": null,
+          "f1": null
+        },
+        {
+          "template_id": "T7",
+          "subset": "matched",
+          "system": "A",
+          "matched_n": 14,
+          "routed_n": 9,
+          "routing_rate_within_template": 0.6428571428571429,
+          "coverage": 0.005007153075822604,
+          "n": 14,
+          "em": 57.142857142857146,
+          "f1": 57.142857142857146
+        },
+        {
+          "template_id": "T7",
+          "subset": "matched",
+          "system": "B",
+          "matched_n": 14,
+          "routed_n": 9,
+          "routing_rate_within_template": 0.6428571428571429,
+          "coverage": 0.005007153075822604,
+          "n": 14,
+          "em": 50.0,
+          "f1": 50.0
+        },
+        {
+          "template_id": "T7",
+          "subset": "matched",
+          "system": "C",
+          "matched_n": 14,
+          "routed_n": 9,
+          "routing_rate_within_template": 0.6428571428571429,
+          "coverage": 0.005007153075822604,
+          "n": 14,
+          "em": 50.0,
+          "f1": 50.0
+        },
+        {
+          "template_id": "T7",
+          "subset": "routed",
+          "system": "A",
+          "matched_n": 14,
+          "routed_n": 9,
+          "routing_rate_within_template": 0.6428571428571429,
+          "coverage": 0.003218884120171674,
+          "n": 9,
+          "em": 44.44444444444444,
+          "f1": 44.44444444444444
+        },
+        {
+          "template_id": "T7",
+          "subset": "routed",
+          "system": "B",
+          "matched_n": 14,
+          "routed_n": 9,
+          "routing_rate_within_template": 0.6428571428571429,
+          "coverage": 0.003218884120171674,
+          "n": 9,
+          "em": 44.44444444444444,
+          "f1": 44.44444444444444
+        },
+        {
+          "template_id": "T7",
+          "subset": "routed",
+          "system": "C",
+          "matched_n": 14,
+          "routed_n": 9,
+          "routing_rate_within_template": 0.6428571428571429,
+          "coverage": 0.003218884120171674,
+          "n": 9,
+          "em": 33.333333333333336,
+          "f1": 33.333333333333336
+        }
+      ]
+    },
+    "6_extraction": {
+      "status": "pending",
+      "reason": "R3 extraction metrics unavailable",
+      "rows": []
+    },
+    "7_oracles": {
+      "C_oracle_status": "pending: gold-record predictions",
+      "router_oracle_note": "Independent per-question maxima for EM/F1; an upper bound, not a deployable router.",
+      "rows": [
+        {
+          "system": "Router-oracle",
+          "n": 2796,
+          "em": 58.8340486409156,
+          "f1": 60.34263233190272
+        }
+      ]
+    },
+    "8_errors": {
+      "status": "pending",
+      "reason": "Manual error labels unavailable",
+      "rows": []
+    }
+  },
+  "inputs": {
+    "gold": "data/processed/test.jsonl",
+    "a": "outputs/predictions/A_test.jsonl",
+    "b": "outputs/predictions/B_test.jsonl",
+    "c": "outputs/predictions/C_test.jsonl",
+    "data_stats": "outputs/data_stats.json",
+    "manual_categories": null,
+    "extraction_metrics": null,
+    "oracle": null,
+    "error_labels": null,
+    "resamples": 10000,
+    "seed": 42
+  }
+}

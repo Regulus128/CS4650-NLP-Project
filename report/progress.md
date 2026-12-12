@@ -4,7 +4,7 @@ Last updated: **December 11, 2026**. Task IDs and dependencies follow
 [plan.md](../plan.md). This file is the shared progress tracker; the README
 contains setup, usage, and [integration contracts](../README.md#table-input-contracts).
 
-**Phase 4 is open.** Use `v-freeze` (4472e44) for test runs. R2 can generate A_test and R3 can generate test records immediately.
+**Phase 4 is open.** Use `v-freeze` (4472e44) for test runs. All three prediction files and extracted records are verified. The [main test results](results/tables.md) are available. P2 error analysis can begin.
 
 ## How to update
 
@@ -31,7 +31,7 @@ in this checkout; it does not imply a teammate has done no work elsewhere.
 | R1.6 Tables + dev dry run | Complete | Replayed all 4,146 final C predictions, verified all 3,748 fallbacks and reproduced R4’s supplied tables. Full dev tables and input hashes in `outputs/dev_audit/`. | Carry the selected policy into F. |
 | R1 report drafts | Complete (drafts) | [Data/metric/Setup draft](data_setup.md) | Data, metrics, hardware, run settings and initial and final-policy dev comparisons integrated |
 | G Gold release | Released | Approved event file published on main after F. | R1 to notify R3/R4 via team chat. |
-| R1.7 Test evaluation | Waiting | Evaluation/table tooling available; `report/results/` created | F, required input hashes, A/C test predictions (B if included); R3.8/R4.7 for remaining tables |
+| R1.7 Test evaluation | Complete (main tables) | [Test results](results/tables.md) and paired comparisons verified on all 2,796 questions. | Add R3.8/R4.7 diagnostics and P1/P2 labels when available. |
 
 ## R2 — Neural models
 
@@ -42,7 +42,7 @@ in this checkout; it does not imply a teammate has done no work elsewhere.
 | R2.3 A_dev | Complete | `A_dev.jsonl` generated and delivered via Teams. | None |
 | R2.4 B training + B_dev | Complete | The refreshed B delivery covers all 4,146 dev IDs. File-based EM/F1 is 45.13/49.58. | Preserve checkpoint for R2.6. |
 | R2.5 Report | Complete | Related Work, neural model Methods, training configuration and development results documented in `report/neural_models.md`. | None |
-| R2.6 Test predictions | Waiting | Both trained models ready for final test predictions. | F; R3.7 for B only |
+| R2.6 Test predictions | Complete | R1 verified both supplied hashes and all 2,796 IDs for each of A_test and B_test. | Ready for R1.7. |
 
 ## R3 — Event extraction
 
@@ -55,7 +55,7 @@ in this checkout; it does not imply a teammate has done no work elsewhere.
 | R3.5 Extraction eval | Complete | Dev F1 rose from 0.6903 to 0.9859 on the same 10 tuning passages | See [extraction report](extraction.md) |
 | R3.6 Extractor v2 | Complete | Final records at `de9ed7d` contain 1,231 events across 296 dev passages. R1 verified the delivered digest and replayed C. | Generate test records after F. |
 | R3 report draft | Complete | [Extraction methods, reviewed dev evaluation and final record digest](extraction.md) | Add held-out metrics after R3.8. |
-| R3.7 Test records | Waiting | Use tagged extractor without code changes | F |
+| R3.7 Test records | Complete | R1 ran the tagged extractor once. All 880 events across 188 passages passed structural validation. | Share records with R2, R3 and R4. |
 | R3.8 Test extraction metrics | Waiting | Send metric JSON to R1 | R3.7, G |
 
 ## R4 — Parsing, execution and routing
@@ -68,7 +68,7 @@ in this checkout; it does not imply a teammate has done no work elsewhere.
 | R4.4 Router + C_dev | Complete | Verified the final C file from `bb5f688` against the merged code at `c645bc6` and R3’s final records. | Ready for F. |
 | R4.5 Dev error loop | Complete | Both error reviews delivered. T1, T2, T3, T4 and T7 enabled with A fallback. Each enabled template exceeded A’s exact match on its routed dev questions. | Record policy in manifest. |
 | R4 report drafts | Not reported | Intro/hypotheses and QA Methods not supplied | Intro can start now; Methods uses R4.4 |
-| R4.6 C_test | Waiting | Generate once from tagged code with A_test fallback | F, A_test from R2.6, R3.7 |
+| R4.6 C_test | Complete | R1 ran the frozen policy once. 323 routed answers and 2,473 verified A fallbacks. | Share C_test with R4 for diagnostics. |
 | R4.7 Oracles | Waiting | Send C-oracle and router-oracle artifacts to R1 | R4.6, G |
 
 ## Shared milestones
@@ -78,7 +78,7 @@ in this checkout; it does not imply a teammate has done no work elsewhere.
 | K Kickoff | In progress (administrative confirmation) | All four roles have delivered work, the shared formats are in use, and GPU training and repository setup are complete. Deadline and stand-up arrangements from §11 are unconfirmed in the repository. |
 | F Freeze | Complete | Annotated tag `v-freeze` pins the reviewed code and approved gold hash. See the [manifest](results/freeze_manifest.json). |
 | P1 Manual categories | Waiting | After F: 150 questions, 50 double-labeled, Cohen's κ and adjudicated labels |
-| P2 Error analysis | Waiting | Requires R1.7; use plan §7.2 samples and taxonomy |
+| P2 Error analysis | Not started | Ready for sampling under plan §7.2. Use frozen predictions and routed IDs. |
 | P3 Final report sections | Waiting | R1.7, P1, P2 and owner drafts |
 | P4 Submission | Waiting | P3, number checks, proofreading and final reproducibility review |
 
@@ -92,7 +92,7 @@ in this checkout; it does not imply a teammate has done no work elsewhere.
   answers and **0 EM/F1** with empty predictions. Stored in local
   `outputs/validation/dev_metric_sanity.json`; these are not model results.
 - Local splits: **37,432 train / 4,146 dev / 2,796 test** questions.
-- R1 has published the freeze tag and approved gold. Test predictions and scores are pending.
+- R1 has published the freeze tag and approved gold. R1 verified the input hashes and scored all three systems.
 
 The SHA-256 of the sealed, AI-reviewed event file on December 10 is
 `4881b402c03fbc9117c1ee5ae34e1f382a12eb0641880c50b8885873479d74bf`.
@@ -101,9 +101,9 @@ and validation output identify the file R1 approved on December 10.
 
 ## Next handoffs
 
-1. **R2 and R3** — generate A_test and records_test respectively from the tagged revision. Share the files and hashes. R2 then generates B_test with those records.
-2. **R4** — generate C_test with the frozen policy once A_test and records_test arrive.
-3. **R1** — notify R3/R4 that the approved gold is available on main, collect and verify input hashes, then evaluate. P1 manual categorization can begin in parallel.
+1. **R1** — distribute the verified records and hashes. Send C_test and A_test to R4 for diagnostics.
+2. **All** — complete P1 categorization and P2 error analysis using the frozen inputs.
+3. **R3 and R4** — run extraction evaluation and oracle diagnostics respectively. Send diagnostic results to R1 for the remaining tables.
 
 R1 derived the expected directory digests from R2’s eight reported per-file
 hashes for each checkpoint. R2 can verify the bytes with
@@ -141,3 +141,5 @@ hashes for each checkpoint. R2 can verify the bytes with
 | 2026-12-11 | R2 / R1 | Received and scored B_dev_v2. Refreshed the policy-aware dev tables. | 340 predictions changed from v1, with 61 EM gains and 68 losses. The original B file is preserved. |
 | 2026-12-11 | R1 | Prepared the freeze manifest with R2 checkpoint inventories, approved gold digest, selected routing policy and final dev input hashes. | Replayed all 4,146 questions and passed 160 tests. Tag and post-freeze artifacts pending. |
 | 2026-12-11 | R1 | Published annotated tag `v-freeze` and released the approved gold on main after the tag. | Gold SHA-256 verified. R2.6 (A), R3.7 and P1 can begin. |
+| 2026-12-11 | R1 | Verified A_test and generated records_test and C_test from v-freeze. | Hashes recorded in the manifest. No QA scores computed. |
+| 2026-12-11 | R1 | Verified the six test artifact hashes and evaluated all 2,796 questions. | EM/F1 for A 57.62/59.19, B 57.33/59.05, C 57.05/58.62. Both paired F1 intervals include zero. |
