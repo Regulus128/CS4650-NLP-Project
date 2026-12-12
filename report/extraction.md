@@ -36,7 +36,7 @@ V2 expands coordinated field goals and touchdown passes into individual records.
 | v1 | 39 | 41 | 72 | 95.1% | 54.2% | 69.0% |
 | v2 | 70 | 70 | 72 | 100% | 97.2% | 98.6% |
 
-We used these same ten passages to design the rules, so the improvement measures development progress. Generalization and downstream QA gains remain unmeasured. The two implied touchdowns in `nfl_257` remain unmatched because a pass or run with yardage alone provides weak scoring evidence. Order agrees on 68 of 70 matches. All other evaluated fields agree on those matches, subject to the matching and null-agreement limitations above.
+We used these same ten passages to design the rules, so the improvement measures development progress. The held-out evaluation below measures generalization. The two implied touchdowns in `nfl_257` remain unmatched because a pass or run with yardage alone provides weak scoring evidence. Order agrees on 68 of 70 matches. All other evaluated fields agree on those matches, subject to the matching and null-agreement limitations above.
 
 The first v2 pass produced 1,028 events and answered 21 of the 107 saved programs exactly. After R4’s review, we expanded possessive and coordinated kicks, alternative passing phrases, player names and end-zone recoveries. Missing yardage remains null. Evidence can include the preceding sentence for a shared kicker. The sentence index identifies the scoring clause.
 
@@ -70,4 +70,14 @@ The metrics file can be passed directly to make_tables.py with --extraction-metr
 
 296 passages, 1,231 events. SHA-256 bc74f669e7d65adeb20c622be44aeb7fed51cd05b5b94fd8478ebe3ed1c19171
 
-Relative to 6d062ff, two passages changed. Added Jed Collins's Q2 1-yard rushing touchdown (nfl_2261) and Prater's Q4 48-yard field goal (nfl_2745). The 43-yard attempt was void. R4's reported 90/107 and 45.90 EM / 50.33 F1 apply to the previous records. Regenerate C_dev using the attached records before the final dev evaluation.
+Relative to 6d062ff, two passages changed. Added Jed Collins's Q2 1-yard rushing touchdown (nfl_2261) and Prater's Q4 48-yard field goal (nfl_2745). The 43-yard attempt was void. R4's reported 90/107 and 45.90 EM / 50.33 F1 apply to the previous records. R4 reran System C with the final records.
+
+## Held-out extraction results
+
+On the 20 annotated test passages, the frozen extractor matched 111 of 167 gold events and produced 114 predictions. Precision was **97.37%**, recall **66.47%** and F1 **79.00%**. The 56 unmatched references account for most of the errors, alongside three unmatched predictions. The 98.6% dev F1 came from ten passages used to refine the rules, which limits comparison with held-out performance.
+
+Among the 111 matched events, quarter agreed for 108 (97.30%), sentence index for 104 (93.69%) and event order for 86 (77.48%). Missing plays can shift the order of later events. Event type, yards, scorer and passer agreed on all matches. Matching uses type, yards and normalized scorer, and field accuracy includes null agreement.
+
+The official records matched the [freeze manifest](results/freeze_manifest.json). The evaluator from v-freeze (4472e44) scored the released annotations from dcbb940. The [metrics JSON](results/extraction_metrics_test.json) uses fractions.
+
+    python -m src.extraction.eval_extraction --gold annotations/gold_events_test.jsonl --pred data/processed/records_test.jsonl --split test
