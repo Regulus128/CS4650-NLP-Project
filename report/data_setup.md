@@ -41,12 +41,34 @@ explicitly. Invalid or duplicate IDs are rejected. Answer-type breakdowns use
 the primary reference type consistently, rather than changing with the model's
 best-matching alternative.
 
-Heuristic categories use fixed question-text rules for lookup, count,
-comparison/superlative, ordering, arithmetic, multi-step, and other. These are
-approximate analysis labels, not an executable parser or a replacement for the
-planned manual annotations. Train template statistics mask capitalized name
-candidates and numeric expressions; their limitations include lowercase names,
-capitalized common words, and incomplete number-word normalization.
+Train template statistics mask capitalized name candidates and numeric
+expressions. Limitations include lowercase names, capitalized common words,
+and incomplete number-word normalization.
+
+## Question categories
+
+[Table 4](results/tables.md#4_categories) reports two breakdowns. Fixed
+question-text rules assign approximate categories to all 2,796 questions.
+For P1, we sampled 150 unique processed test IDs without replacement using
+`random.Random(42).sample(sorted(test_query_ids), 150)`.
+
+Four worksheets each covered 50 questions. Two covered the same 50 and
+the other two covered 100 additional questions. We paired labels by question
+ID before resolving disagreements. The two overlapping worksheets agreed
+on 42 of 50 questions (84%). Expected agreement from the category frequencies
+was 18.92%, giving unweighted Cohen’s κ = 0.803. This measures agreement
+between worksheets. Reviewer independence has not been verified.
+
+The [final labels](../annotations/question_categories.csv) retain the 42 matches
+and the 100 singly labeled items. For the eight differences, the question and
+passage determined the final category. For example, retrieving several stated
+distances counts as lookup, while adding distances counts as arithmetic.
+These decisions did not enter the agreement calculation.
+
+The sample contains 37 comparisons or superlatives, 34 counts, 32 lookups,
+22 arithmetic questions, 15 ordering questions, 8 multi-step questions and
+2 other cases. All systems use the same IDs. Category scores are descriptive,
+especially for the smallest groups.
 
 ## Comparisons and significance
 

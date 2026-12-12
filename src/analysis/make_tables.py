@@ -55,20 +55,27 @@ def build_tables(gold, predictions, *, data_stats=None, manual=None, extraction=
     for name, rows in scores.items():
         for category, metrics in summarize(rows)["by_category"].items():
             category_rows.append({"label_source": "heuristic", "system": name, "category": category, **metrics})
+    manual_status = "pending: adjudicated category CSV"
     if manual is not None:
+        sources = {row.get("label_source", "manual") for row in manual}
+        if len(sources) != 1 or not sources <= {"manual", "AI review", "worksheet"}:
+            raise ValueError("Category labels require one consistent review source")
+        source = sources.pop()
+        manual_status = {"AI review": "single AI review", "worksheet": "reconciled worksheets", "manual": "provided"}[source]
+        known = {r["query_id"] for r in gold}
         labels = {}
         for row in manual:
             qid, category = row["query_id"], row["category"]
-            if qid in labels or category not in CATEGORIES or qid not in {r["query_id"] for r in gold}:
-                raise ValueError("Manual categories require unique known IDs and valid adjudicated categories")
+            if qid in labels or category not in CATEGORIES or qid not in known:
+                raise ValueError("Reviewed categories require unique known IDs and valid categories")
             labels[qid] = category
         for name, rows in scores.items():
             groups = defaultdict(list)
             for row in rows:
                 if row["query_id"] in labels:
                     groups[labels[row["query_id"]]].append(row)
-            category_rows.extend({"label_source": "manual", "system": name, "category": k, **aggregate(v)} for k, v in sorted(groups.items()))
-    tables["4_categories"] = {"manual_status": "provided" if manual is not None else "pending: adjudicated category CSV", "rows": category_rows}
+            category_rows.extend({"label_source": source, "system": name, "category": k, **aggregate(v)} for k, v in sorted(groups.items()))
+    tables["4_categories"] = {"manual_status": manual_status, "rows": category_rows}
     c_predictions = {r["query_id"]: r for r in predictions["C"]}
     template_groups = defaultdict(set)
     for qid, prediction in c_predictions.items():

@@ -1,0 +1,38 @@
+{
+  "dev": {
+    "matched": 70,
+    "predicted": 70,
+    "gold": 72,
+    "precision": 1.0,
+    "recall": 0.9722222222222222,
+    "f1": 0.9859154929577465,
+    "scale": "fraction",
+    "field_accuracy": {
+      "event_type": 1.0,
+      "yards": 1.0,
+      "scorer": 1.0,
+      "passer": 1.0,
+      "quarter": 1.0,
+      "order": 0.9714285714285714,
+      "sent_idx": 1.0
+    }
+  },
+  "test": {
+    "matched": 111,
+    "predicted": 114,
+    "gold": 167,
+    "precision": 0.9736842105263158,
+    "recall": 0.6646706586826348,
+    "f1": 0.7900355871886121,
+    "scale": "fraction",
+    "field_accuracy": {
+      "event_type": 1.0,
+      "yards": 1.0,
+      "scorer": 1.0,
+      "passer": 1.0,
+      "quarter": 0.972972972972973,
+      "order": 0.7747747747747747,
+      "sent_idx": 0.9369369369369369
+    }
+  }
+}

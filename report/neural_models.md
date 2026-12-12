@@ -26,11 +26,11 @@ Both models were trained for three epochs with a learning rate of 1e-4 and a bat
 
 After each epoch, we evaluated the models on the internal development set using the official DROP Exact Match (EM) and F1 metrics, taking all available reference answers into account. We saved the checkpoint with the highest development F1 score. For both models, the best checkpoint was from the third epoch (step 3510). To generate predictions, we used beam search with four beams and a maximum of 32 new tokens.
 
-We have not used the held-out test set for model selection. Final test predictions will be generated after the team freezes the experiment. System B was trained using the v1 extracted records. If the final extractor changes substantially, we will follow the project plan by generating development predictions with the updated records without retraining the model and documenting the change.
+We selected checkpoints on internal development data and generated test predictions after freeze. System B trained on v1 records. We retained the selected checkpoint and used final v2 records for the refreshed development run and the frozen test run.
 
 ## Internal development results (pre-freeze)
 
-The table below shows the development scores from the best checkpoint of each model. These are not final test scores. R1 also scored the delivered prediction files on all 4,146 internal-dev questions. System A scored 45.273 EM and 49.684 F1, and System B scored 45.297 EM and 49.765 F1. Use these file-based scores for comparisons with the router.
+The table reports checkpoint evaluation during training. Separately, scoring the original prediction files on 4,146 internal-dev questions gave A 45.273 EM / 49.684 F1 and B with v1 records 45.297 EM / 49.765 F1. With final v2 records, B scored 45.13 EM / 49.58 F1. The [final routing comparison](data_setup.md#final-pre-freeze-system-c-comparison) uses the refreshed predictions.
 
 | Metric | System A | System B |
 |---|---:|---:|
@@ -40,7 +40,7 @@ The table below shows the development scores from the best checkpoint of each mo
 | Development input truncation (%) | 15.61 | 28.32 |
 | Best checkpoint | `checkpoints/A/best` | `checkpoints/B/best` |
 
-Both models performed almost identically on the development set. Adding the extracted events did not lead to a noticeable improvement in overall EM or F1. One possible reason is that System B has longer inputs because of the extra event information. Around 28.32% of its development inputs were truncated compared to 15.61% for System A, a difference of about 12.72 percentage points using the unrounded rates. This means some useful information from the original passage may have been cut off. However, we cannot conclude that truncation caused the difference in performance based on these results alone. It would be useful to compare the models on different types of questions, such as counting, comparison, and arithmetic, to see whether System B performs better on specific types of numerical reasoning questions.
+Both models performed almost identically on the development set. Adding the extracted events did not lead to a noticeable improvement in overall EM or F1. One possible reason is that System B has longer inputs because of the extra event information. Around 28.32% of its development inputs were truncated compared to 15.61% for System A, a difference of about 12.72 percentage points using the unrounded rates. This means some useful information from the original passage may have been cut off. However, we cannot conclude that truncation caused the difference in performance based on these results alone. [Table 4](results/tables.md#4_categories) breaks down held-out performance by question category.
 
 ## References
 

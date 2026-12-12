@@ -30,7 +30,13 @@ routing_rate: 0.11552217453505007
 
 ## 4_categories
 
-manual_status: pending: adjudicated category CSV
+manual_status: reconciled worksheets
+
+scope: Agreement compares the two original worksheets on 50 shared questions before reconciliation. Reviewer independence is unverified.
+
+raw_agreement: 0.84
+
+cohen_kappa: 0.8026640355204736
 
 | label_source | system | category | n | em | f1 |
 | --- | --- | --- | --- | --- | --- |
@@ -55,6 +61,27 @@ manual_status: pending: adjudicated category CSV
 | heuristic | C | multi-step | 141 | 4.25531914893617 | 4.702127659574468 |
 | heuristic | C | ordering | 270 | 70.74074074074075 | 71.95925925925926 |
 | heuristic | C | other | 51 | 45.09803921568628 | 63.294117647058826 |
+| worksheet | A | arithmetic | 22 | 4.545454545454546 | 5.045454545454546 |
+| worksheet | A | compare/superlative | 37 | 81.08108108108108 | 81.08108108108108 |
+| worksheet | A | count | 34 | 76.47058823529412 | 76.47058823529412 |
+| worksheet | A | lookup | 32 | 56.25 | 63.59375000000001 |
+| worksheet | A | multi-step | 8 | 25.0 | 25.0 |
+| worksheet | A | ordering | 15 | 86.66666666666667 | 91.13333333333334 |
+| worksheet | A | other | 2 | 0.0 | 0.0 |
+| worksheet | B | arithmetic | 22 | 9.090909090909092 | 9.681818181818182 |
+| worksheet | B | compare/superlative | 37 | 72.97297297297297 | 72.97297297297297 |
+| worksheet | B | count | 34 | 64.70588235294117 | 64.70588235294117 |
+| worksheet | B | lookup | 32 | 59.375 | 68.8125 |
+| worksheet | B | multi-step | 8 | 25.0 | 25.0 |
+| worksheet | B | ordering | 15 | 86.66666666666667 | 91.13333333333334 |
+| worksheet | B | other | 2 | 100.0 | 100.0 |
+| worksheet | C | arithmetic | 22 | 4.545454545454546 | 5.045454545454546 |
+| worksheet | C | compare/superlative | 37 | 81.08108108108108 | 81.08108108108108 |
+| worksheet | C | count | 34 | 79.41176470588235 | 79.41176470588235 |
+| worksheet | C | lookup | 32 | 56.25 | 63.59375000000001 |
+| worksheet | C | multi-step | 8 | 25.0 | 25.0 |
+| worksheet | C | ordering | 15 | 86.66666666666667 | 91.13333333333334 |
+| worksheet | C | other | 2 | 0.0 | 0.0 |
 
 ## 5_templates
 
@@ -103,23 +130,30 @@ scope: matched includes executor abstentions; routed includes only C answers; co
 
 ## 6_extraction
 
-status: pending
-
-reason: R3 extraction metrics unavailable
-
+| split | matched | predicted | gold | precision | recall | f1 | scale | field_accuracy |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| dev | 70 | 70 | 72 | 1.0 | 0.9722222222222222 | 0.9859154929577465 | fraction | {"event_type": 1.0, "yards": 1.0, "scorer": 1.0, "passer": 1.0, "quarter": 1.0, "order": 0.9714285714285714, "sent_idx": 1.0} |
+| test | 111 | 114 | 167 | 0.9736842105263158 | 0.6646706586826348 | 0.7900355871886121 | fraction | {"event_type": 1.0, "yards": 1.0, "scorer": 1.0, "passer": 1.0, "quarter": 0.972972972972973, "order": 0.7747747747747747, "sent_idx": 0.9369369369369369} |
 
 ## 7_oracles
 
-C_oracle_status: pending: gold-record predictions
+C_oracle_status: provided
 
 router_oracle_note: Independent per-question maxima for EM/F1; an upper bound, not a deployable router.
 
 | system | n | em | f1 |
 | --- | --- | --- | --- |
 | Router-oracle | 2796 | 58.8340486409156 | 60.34263233190272 |
+| C (oracle passages) | 317 | 56.15141955835962 | 57.66876971608833 |
+| C-oracle | 317 | 58.04416403785489 | 59.5615141955836 |
 
 ## 8_errors
 
-status: pending
+scope: AI review of 30 sampled routed C exact-match errors, one primary label per ID
 
-reason: Manual error labels unavailable
+| label | count |
+| --- | --- |
+| missing record | 26 |
+| name mismatch | 2 |
+| spurious record | 1 |
+| wrong field value | 1 |

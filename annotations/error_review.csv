@@ -1,0 +1,87 @@
+query_id,label,b_evidence,reason
+3ef6a920-55e4-4975-b064-5831fe9c2981,spurious record,,"The 10-yard James catch was overturned. The accepted 69-yard reception set up a play, while Lewis actually scored from eight yards. A matches an accepted span."
+1bab5a13-4728-4a6b-889a-945024d9d9b4,missing record,,The records omit Nugent’s career-long 54-yarder. The final kick is explicitly his fourth.
+821549a3-7c15-485c-b5b1-818520570a21,missing record,,"Luck’s 73-yard throw to Hilton is absent, leaving Wilson’s 10-yard pass as the recorded maximum."
+4278cb5d-1af8-472f-b5e4-a5507b97c75f,missing record,,The second Moore-to-Gettis pass appears as 23-yarrd and is absent from the records.
+fe36a183-fa89-4829-8c9d-29b84f0b9988,missing record,,Vinatieri put the Colts up 3–0 without a stated distance. Scobee’s later kick is the first retained one.
+2a8f0208-4445-4090-bd1a-5110627b178e,missing record,,The opening 51-yard pass and Barlow’s tying run are implied scores. C counts only the explicit Baker touchdown and A also undercounts.
+aad77009-c159-4266-8e15-11ce5e9775ac,missing record,,Brees’s milestone pass for 29 yards preceded Manning’s throw. The first retained pass is Manning’s.
+2816db5a-c795-4244-b7d2-d88a57890f73,missing record,,The paired 26- and 37-yard kicks are absent. The only retained kick was after halftime but carried a first-quarter tag.
+a50e353b-619b-47c2-a58d-9b5cf4bf97a1,missing record,,Portis’s five-yard run is absent. Only Manning’s scoring pass remains in the second half.
+dfc6e36f-e471-400e-a6f0-e3cb6217e35c,missing record,,A distinct question ID repeats the Nugent count. The 54-yard field goal is missing from the three records for him.
+81e28da0-c64c-4adc-931f-038ce1c99840,missing record,,The 99-yard Frerotte pass to Berrian is absent. C selects Orton’s 65-yard pass.
+2676bb33-5023-412c-b06f-6c6c569059f3,missing record,,Foster’s two-yard score is absent. C selects his earlier eight-yard run.
+87a36a1b-6bd7-4c2a-9124-cfde05653171,missing record,,"The paired 35- and 24-yard kicks are missing. The records retain 38 and 30, and A overcounts by one."
+6c523282-3982-4769-87a8-516c5dbcfb41,missing record,,Battle’s three-yard run made it 7–2 before halftime. The first retained touchdown is Cotchery’s late catch.
+0f725def-084d-4516-9b66-eb08c5e5b3d1,missing record,,Carney’s closing 39-yard field goal is absent. Only the 31- and 38-yard kicks remain.
+0c9b3880-7c40-4b11-b9a8-307c231688ca,missing record,,Brady’s 34-yard throw to Stallworth and 25-yard throw to Watson are absent. Only the seven-yard pass remains.
+ca461241-9bae-4ee6-85e1-ea3ddf1c0e63,missing record,,Haggan’s interception return preceded Rudolph’s touchdown and is absent. A names a later runner. The references also disagree.
+3d5d2d31-ed0a-42ff-8609-44d9e35dc8e2,wrong field value,,Bryant’s 43-yard winner is tagged Q2 along with his 23-yard kick despite occurring with 11 seconds left at the end of the game.
+eb9cd224-4836-45fc-8adc-15b4a66cdef3,missing record,,The scoring recovery by Ramik Wilson is missing. C selects the later Marquess Wilson reception and A names a different defender.
+7f995e5b-d270-4293-b3f9-bfb499b1a1da,missing record,,The third Collins-to-Britt touchdown for 16 yards is missing after the 26- and 80-yard plays.
+8a33c8eb-bba2-4e84-be54-695453bbe628,missing record,,Both answers use the eight-yard Cotchery pass. The later 12-yard scoring pass to Baker is absent.
+b58bd29a-c0d6-4693-82f4-1b2a10e23cf1,missing record,,Only Betts’s 14-yard rush was extracted. Portis’s five-yard touchdown is shorter.
+fb5602f4-6d35-4b1e-aba6-65ae22285e76,missing record,,This second question ID also asks for the maximum. Both systems miss Baker’s 12-yard catch and choose eight.
+2fcee7c7-53ed-466c-b6e0-554b07bf0a25,missing record,,Boswell’s 46-yard kick states its distance after the score. C counts only 32 and 44.
+98491d69-9413-48e5-86e3-8fb1e4fe39f3,name mismatch,,"The 67-yard pass is credited to Sanchez. The references accept Mark Sanchez or Henne, so the surname alone misses EM."
+cdb9d691-8b40-4a3b-ab00-14b9b792d9ae,missing record,,The linked 21- and two-yard Gronkowski touchdowns are absent. C counts only his 11-yard reception.
+6b09d0be-61ee-41de-9a93-fb4636ccf7b6,missing record,,Succop’s opening 45-yard goal omits the word field. C chooses Scobee’s 27-yard kick.
+d5d2d534-5663-4e61-96c4-c2ac16ed11cd,name mismatch,,"Ponder is the correct first passer, but the reference uses Christian Ponder and the record supplies only his surname."
+771d3f4d-2896-41e5-b6c1-1befb96309f3,missing record,,Both systems select 38. Carney’s longer 39-yard closing kick is missing from the records.
+46c5d2bc-f271-423b-9ed0-1542beaaf330,missing record,,The one-yard Leach touchdown is absent. The four-yard Johnson reception is the shortest retained touchdown.
+bd5696fd-eb7e-41f9-b271-2e08ea8c320d,,,"The closing 40-yard kick is absent from C’s records. A includes 40 in a malformed multi-span response, so neither earns EM."
+db6cce6c-e9ab-4369-ae07-c56ec14cc412,,,"C retains only Spurlock’s five-yard pass and misses Blackmon’s six-yard catch. A selects six, an accepted length."
+554bf0c0-3f08-4e0b-b53a-8c8fb5d34d01,,,"Jones-Drew scored before Taylor. C follows the play order, while both names are accepted as references."
+4c559f0b-64d3-4aa4-aec5-faa6fce0c1d7,,,"The 22-yard kick is attributed by pronoun. The records contain Janikowski’s 31, 36 and 49 but omit that fourth kick."
+462e43d1-663c-4b9a-b67f-e8780148332e,,,The coordinated Gould kicks from 52 and 22 are absent. C selects Hanson’s 35 while A finds 52.
+2cd96a0b-e4dc-47f0-8f5c-bb03fc19a2bf,,,Williams rushed for the final touchdown after Weddle’s interception return. C selects the later event.
+f6278034-dc08-414d-8376-b04b90d71f01,,,The shortest passing score is the 14-yard Heyward-Bey catch. A selects the earlier 19-yard White catch.
+280ca264-d6c8-445e-94ef-1dbfee30ea45,,,"Johnson, Peterson and White each had a first-half scoring run. C counts all three and A returns two."
+ee025194-f894-4aa6-bae3-0a66ed314130,,,C selects Rudolph’s 19-yard reception over the 21-yard Thomas score. The 19-yard answer is accepted.
+a61ad350-42da-464f-961a-60dfe8a6f593,,,Cassel’s five-yard rushing touchdown is missing. C counts three scoring passes and A overcounts the four touchdowns.
+ad8dc1c4-bd39-44e8-99c6-9046f2fd6f5f,,,The later 19-yarder by Suisham is absent. C counts only his 45-yard field goal.
+0cc1d1c1-f415-4cb3-9c1f-b229657ac22d,,,Bush scored from 15 yards. The 70-plus-yard runs preceded shorter scores. Both answers receive EM under conflicting references.
+fbbf0487-e4e4-4fcb-85fd-2a032cf872c6,,,"Nugent’s 54-yarder is missing, leaving Brown’s 47-yard kick as C’s maximum."
+dbd57af0-0b6b-4934-a2d9-84d403885747,,,Orton’s two-yard pass to Forte is missing. C selects his retained 65-yard throw instead.
+4449c2f8-9f28-47b6-ad42-5566a64d0e9d,,,Suisham’s 26-yard kick beats both 29 and Kasay’s 27. A selects Kasay’s kick.
+9cd88fde-568d-43cb-932d-44a168ba746a,,,"Janikowski made kicks from 29 and 41 yards. The player filter counts both, while A gives only one."
+b21eddaf-7488-4dbb-b1f9-9aa1ad8952e5,,,Bell’s 10-yard run exceeds Leshoure’s longest of eight. C selects Bell and A gives eight.
+d790c43f-dfd8-4418-a2f9-407bd98c9310,,,"Janikowski scored from 48 and 54. Succop’s 23-yard kick belongs to the opponent, so the correct count is two."
+a8163c03-28f3-4ec8-949d-83d06198559f,,,The 92-yard Cribbs kickoff return is missing. C selects Holly’s shorter 57-yard interception return.
+808b9efc-b11d-4016-b148-5eb22316ed2c,,,C retains the 41-yard throw to Edwards but misses the two-yard reception from Sanchez in a linked clause.
+f303e14b-de0e-4937-9f0a-69a8a35c945e,,,The 37-yard winning kick is missing from Kasay’s extracted pair. A overcounts and C undercounts the three kicks.
+84b7ada1-709c-4928-8205-35032e1401f6,,,The two late Orlovsky passes include a 33-yarder. Neither is extracted and C selects Brady’s 11-yard pass.
+e556edb7-8ba5-4cf2-8204-de80241ae6a2,,,The opening 51-yard scoring pass is implicit. The only recorded touchdown is the one-yard Baker pass.
+f4738359-3b40-4709-a1a8-74dfe47a3529,,,Reed’s 18-yard kick is shorter than both 22-yard kicks. Conflicting references award EM to both systems.
+01101c07-ce98-4d10-bc08-19d84f3e64b8,,,Brady threw scoring passes to White and Gronkowski. The other recorded passing touchdown belongs to Jones.
+d86ea0fb-4fb7-4786-ac1b-75677af5be7b,,,"Rivers threw for scores of five and eight yards. C filters by passer, while A gives three."
+2ec17699-473c-465f-bd6d-4d1e027b1f46,,,McGahee rushed for the first touchdown. That score is absent and C chooses Decker’s later catch.
+ab68c3d7-4db8-4784-ac7b-df099899e07a,,,Nugent’s fourth kick is explicitly identified in the passage. The records omit the 54-yarder but three is also accepted.
+ebafc5a1-b754-45ab-9a1e-3c01cddbfe58,,,"Williams caught the final touchdown after the earlier runs. C’s surname is accepted, while Greisen is absent from the scoring sequence."
+d753b02f-ef95-412e-893d-84fdf20944c1,,,"Nugent’s 54-yard kick exceeds Brown’s 47. The incomplete records produce 47, also accepted here."
+79c7f80e-6c67-4710-8d2b-d1db507814cc,,,Bironas kicked from 51 and 50. C counts those two kicks and A doubles the count.
+2729a42b-02ba-4a80-a247-29a48ad1f270,,,"Graham converted a 51-yard attempt. C omits it and selects 43, which is also an accepted reference."
+71b60f81-9bc2-4e86-b539-4f92536d894c,,,Nugent missed the 34-yard attempt and made the 18-yard kick. Both lengths receive EM despite the miss.
+5da0c61b-0003-4a22-b2f8-ac63225ccd71,,,The 56-yard pass to Jones was part of a rally. C finds the 20-yard scoring throws. Both lengths are accepted.
+2b6d6149-390c-4112-8da9-7196e0ddfca7,,,Portis ran for three and two. The 75-yard fumble return is outside the rushing filter. C selects three.
+7f41a762-bf66-4a15-90ee-7879f7df7ec1,,,"The missing 54-yard Nugent kick leaves Brown’s 47 as the largest recorded kick, changing the selected player."
+07bd7583-5e67-4d65-9719-e1842c342278,,consistent,"Elam made one first-half kick from 23 yards. His other kicks occurred later, and C applies the time filter. B also returns one, agreeing with the single Q2 Elam record."
+d507e61b-e062-423d-824d-b60a5338670e,,contradicted,"Rushing scores of two and seven total nine. B gives eight, inconsistent with summing the records."
+256b237a-c0ec-46b9-9350-85657f91a3e7,,consistent,"Three records name Nedney and another credits San Francisco. B’s three agrees with the explicitly named kicks, missing the fourth."
+06483ca6-0593-400e-837d-03ff24721e1e,,contradicted,The first two kicks are 25 and 24. B’s difference of two does not follow from this pair.
+f637366b-e816-4d06-94d0-602d9b1ff367,,consistent,"Edwards appears on the longest retained pass, 41 yards. B selects that receiver instead of the second-ranked Johnson."
+5c5d64d5-53f8-4388-9c27-f084daadabd4,,contradicted,Only one safety appears in the record list. B gives two.
+4fd62ccc-d05d-40c8-852f-bd2a07697272,,inconclusive,The sparse first-half records cannot establish the full halftime total. Neither answer reaches 31.
+4623b426-9754-4945-84af-d72db8563c9a,,inconclusive,The record list begins in Q3. B’s repeated text gives no clear evidence of first-half reasoning.
+2cde67b2-80e5-40aa-9598-f65a893cde6b,,contradicted,Only the 41-yard pass clears 20 in the records. B gives 61.
+f46d7e9f-5583-4da1-933a-163ef4ab0b82,,inconclusive,The baseball passage has no extracted events. B’s repeated numerical output cannot reflect a scoring record.
+2195e7ae-e108-4b74-876d-2aed3bd18d1d,,contradicted,The two Jacobs runs are 43 and six. B’s 19 differs from the required subtraction.
+e3aa621b-9f06-4e8a-8981-39dcf0b59ab2,,inconclusive,The only retained kick is Barth’s 28. B includes 28 in a list but the record list lacks the comparison pair.
+f631fc80-ccc6-4f65-92a1-be1739ef8fbe,,contradicted,"Kaeding’s 33, 24 and 31 total 88. Subtracting 23 gives 65 rather than B’s 61."
+b50c66f7-d4af-406e-be6f-9e7d50a117c8,,inconclusive,The records contain touchdowns only. B’s list of missed kicks has no direct record support.
+1d795c82-eca5-4949-a03c-5f49187115d6,,inconclusive,The single field goal record cannot answer a question about Luck’s pass attempts.
+c1c079b1-cc38-492a-90a8-d78329ed6615,,inconclusive,The records omit the winner. B repeats passage wording around Vikings and loses exact match.
+8cce6843-d1fa-41c2-a7d1-44e1b257e5ac,,inconclusive,Both three and seven are accepted leads at different points. The record list lacks reliable team-level score changes.
+073b19ff-3d46-495c-9246-840346f7fb24,,inconclusive,"B returns the correct team, but the records omit the final field goal and the team name."
+1f275a20-e304-4b95-8d1a-0bf34c918834,,inconclusive,The two retained kicks have no quarter labels. B’s 69 cannot establish how it selected second-half kicks.
+44a25c49-64f3-4fa1-8001-d48c2585fcf2,,consistent,"B gives 41, matching one Thomas touchdown. A gives the other, 21. The pair totals 62."

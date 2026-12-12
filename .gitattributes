@@ -1,2 +1,4 @@
 # Keep the approved gold SHA-256 stable on Windows and Unix after release at G.
 /annotations/gold_events_test.jsonl -text
+# The P1 summary verifies the exact bytes of the reconciled CSV.
+/annotations/question_categories.csv text eol=lf

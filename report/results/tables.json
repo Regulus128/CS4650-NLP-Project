@@ -176,7 +176,7 @@
       ]
     },
     "4_categories": {
-      "manual_status": "pending: adjudicated category CSV",
+      "manual_status": "reconciled worksheets",
       "rows": [
         {
           "label_source": "heuristic",
@@ -345,8 +345,179 @@
           "n": 51,
           "em": 45.09803921568628,
           "f1": 63.294117647058826
+        },
+        {
+          "label_source": "worksheet",
+          "system": "A",
+          "category": "arithmetic",
+          "n": 22,
+          "em": 4.545454545454546,
+          "f1": 5.045454545454546
+        },
+        {
+          "label_source": "worksheet",
+          "system": "A",
+          "category": "compare/superlative",
+          "n": 37,
+          "em": 81.08108108108108,
+          "f1": 81.08108108108108
+        },
+        {
+          "label_source": "worksheet",
+          "system": "A",
+          "category": "count",
+          "n": 34,
+          "em": 76.47058823529412,
+          "f1": 76.47058823529412
+        },
+        {
+          "label_source": "worksheet",
+          "system": "A",
+          "category": "lookup",
+          "n": 32,
+          "em": 56.25,
+          "f1": 63.59375000000001
+        },
+        {
+          "label_source": "worksheet",
+          "system": "A",
+          "category": "multi-step",
+          "n": 8,
+          "em": 25.0,
+          "f1": 25.0
+        },
+        {
+          "label_source": "worksheet",
+          "system": "A",
+          "category": "ordering",
+          "n": 15,
+          "em": 86.66666666666667,
+          "f1": 91.13333333333334
+        },
+        {
+          "label_source": "worksheet",
+          "system": "A",
+          "category": "other",
+          "n": 2,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        {
+          "label_source": "worksheet",
+          "system": "B",
+          "category": "arithmetic",
+          "n": 22,
+          "em": 9.090909090909092,
+          "f1": 9.681818181818182
+        },
+        {
+          "label_source": "worksheet",
+          "system": "B",
+          "category": "compare/superlative",
+          "n": 37,
+          "em": 72.97297297297297,
+          "f1": 72.97297297297297
+        },
+        {
+          "label_source": "worksheet",
+          "system": "B",
+          "category": "count",
+          "n": 34,
+          "em": 64.70588235294117,
+          "f1": 64.70588235294117
+        },
+        {
+          "label_source": "worksheet",
+          "system": "B",
+          "category": "lookup",
+          "n": 32,
+          "em": 59.375,
+          "f1": 68.8125
+        },
+        {
+          "label_source": "worksheet",
+          "system": "B",
+          "category": "multi-step",
+          "n": 8,
+          "em": 25.0,
+          "f1": 25.0
+        },
+        {
+          "label_source": "worksheet",
+          "system": "B",
+          "category": "ordering",
+          "n": 15,
+          "em": 86.66666666666667,
+          "f1": 91.13333333333334
+        },
+        {
+          "label_source": "worksheet",
+          "system": "B",
+          "category": "other",
+          "n": 2,
+          "em": 100.0,
+          "f1": 100.0
+        },
+        {
+          "label_source": "worksheet",
+          "system": "C",
+          "category": "arithmetic",
+          "n": 22,
+          "em": 4.545454545454546,
+          "f1": 5.045454545454546
+        },
+        {
+          "label_source": "worksheet",
+          "system": "C",
+          "category": "compare/superlative",
+          "n": 37,
+          "em": 81.08108108108108,
+          "f1": 81.08108108108108
+        },
+        {
+          "label_source": "worksheet",
+          "system": "C",
+          "category": "count",
+          "n": 34,
+          "em": 79.41176470588235,
+          "f1": 79.41176470588235
+        },
+        {
+          "label_source": "worksheet",
+          "system": "C",
+          "category": "lookup",
+          "n": 32,
+          "em": 56.25,
+          "f1": 63.59375000000001
+        },
+        {
+          "label_source": "worksheet",
+          "system": "C",
+          "category": "multi-step",
+          "n": 8,
+          "em": 25.0,
+          "f1": 25.0
+        },
+        {
+          "label_source": "worksheet",
+          "system": "C",
+          "category": "ordering",
+          "n": 15,
+          "em": 86.66666666666667,
+          "f1": 91.13333333333334
+        },
+        {
+          "label_source": "worksheet",
+          "system": "C",
+          "category": "other",
+          "n": 2,
+          "em": 0.0,
+          "f1": 0.0
         }
-      ]
+      ],
+      "scope": "Agreement compares the two original worksheets on 50 shared questions before reconciliation. Reviewer independence is unverified.",
+      "raw_agreement": 0.84,
+      "cohen_kappa": 0.8026640355204736
     },
     "5_templates": {
       "status": "complete",
@@ -787,12 +958,49 @@
       ]
     },
     "6_extraction": {
-      "status": "pending",
-      "reason": "R3 extraction metrics unavailable",
-      "rows": []
+      "rows": [
+        {
+          "split": "dev",
+          "matched": 70,
+          "predicted": 70,
+          "gold": 72,
+          "precision": 1.0,
+          "recall": 0.9722222222222222,
+          "f1": 0.9859154929577465,
+          "scale": "fraction",
+          "field_accuracy": {
+            "event_type": 1.0,
+            "yards": 1.0,
+            "scorer": 1.0,
+            "passer": 1.0,
+            "quarter": 1.0,
+            "order": 0.9714285714285714,
+            "sent_idx": 1.0
+          }
+        },
+        {
+          "split": "test",
+          "matched": 111,
+          "predicted": 114,
+          "gold": 167,
+          "precision": 0.9736842105263158,
+          "recall": 0.6646706586826348,
+          "f1": 0.7900355871886121,
+          "scale": "fraction",
+          "field_accuracy": {
+            "event_type": 1.0,
+            "yards": 1.0,
+            "scorer": 1.0,
+            "passer": 1.0,
+            "quarter": 0.972972972972973,
+            "order": 0.7747747747747747,
+            "sent_idx": 0.9369369369369369
+          }
+        }
+      ]
     },
     "7_oracles": {
-      "C_oracle_status": "pending: gold-record predictions",
+      "C_oracle_status": "provided",
       "router_oracle_note": "Independent per-question maxima for EM/F1; an upper bound, not a deployable router.",
       "rows": [
         {
@@ -800,13 +1008,41 @@
           "n": 2796,
           "em": 58.8340486409156,
           "f1": 60.34263233190272
+        },
+        {
+          "system": "C (oracle passages)",
+          "n": 317,
+          "em": 56.15141955835962,
+          "f1": 57.66876971608833
+        },
+        {
+          "system": "C-oracle",
+          "n": 317,
+          "em": 58.04416403785489,
+          "f1": 59.5615141955836
         }
       ]
     },
     "8_errors": {
-      "status": "pending",
-      "reason": "Manual error labels unavailable",
-      "rows": []
+      "rows": [
+        {
+          "label": "missing record",
+          "count": 26
+        },
+        {
+          "label": "name mismatch",
+          "count": 2
+        },
+        {
+          "label": "spurious record",
+          "count": 1
+        },
+        {
+          "label": "wrong field value",
+          "count": 1
+        }
+      ],
+      "scope": "AI review of 30 sampled routed C exact-match errors, one primary label per ID"
     }
   },
   "inputs": {
@@ -815,11 +1051,12 @@
     "b": "outputs/predictions/B_test.jsonl",
     "c": "outputs/predictions/C_test.jsonl",
     "data_stats": "outputs/data_stats.json",
-    "manual_categories": null,
-    "extraction_metrics": null,
-    "oracle": null,
-    "error_labels": null,
+    "manual_categories": "annotations/question_categories.csv",
+    "extraction_metrics": "report/results/extraction_metrics.json",
+    "oracle": "outputs/predictions/C_oracle_test.jsonl",
+    "error_labels": "annotations/error_labels.csv",
     "resamples": 10000,
-    "seed": 42
+    "seed": 42,
+    "extraction_metrics_test": "report/results/extraction_metrics_test.json"
   }
 }

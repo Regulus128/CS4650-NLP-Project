@@ -3,7 +3,8 @@
 CS4650 project comparing direct T5 answers (A), T5 with event records (B), and
 symbolic QA with T5 fallback (C) on the NFL subset of DROP. See [plan.md](plan.md)
 for ownership, shared formats, dependencies, and freeze/release rules.
-Track team work in [report/progress.md](report/progress.md).
+See the [report draft index](report/README.md), [evaluation tables](report/results/tables.md)
+and [team tracker](report/progress.md).
 
 ## Setup
 
@@ -27,7 +28,7 @@ for T5. Run all commands from the repository root.
 src/
   data/          R1: DROP download and split preparation
   eval/          R1: official evaluator, license, and provenance
-  analysis/      R1: heuristic categories and result tables
+  analysis/      R1: question categories, error analysis, and tables
   baseline/      R2: neural models
   extraction/    R3: event extraction
   qa/            R4: parsing, execution, and routing
@@ -35,11 +36,18 @@ tests/
   data/          Data conversion and split tests
   eval/          Official metrics, JSONL evaluation, and significance tests
   analysis/      Categories, tables, and CLI integration tests
-annotations/     Event annotations and local review materials
+  baseline/      Model input formatting tests
+  extraction/    Extraction and matching tests
+  qa/            Parser, executor, and router tests
+annotations/     Released events, category labels, and error reviews
 report/          Report drafts and shared progress tracker
   results/       Freeze manifest and reviewed final tables/metrics
 data/            Local raw and processed datasets (Git-ignored)
-outputs/         Local statistics and predictions (Git-ignored)
+outputs/         Local experiment files (Git-ignored)
+  predictions/   Verified prediction files used for evaluation
+  handoffs/      Original model and evaluation deliveries
+  review/        Private worksheets, sampled cases, and prior reviews
+  tables/        Working copies of generated tables
 ```
 
 `plan.md` defines team responsibilities and milestones. Run all commands from
@@ -218,9 +226,9 @@ routed subsets exclude them. Coverage uses all gold questions as the denominator
 and within-template routing rate is routed/matched. Empty subsets have null
 EM/F1.
 
-- `--manual-categories`: CSV `query_id,category`, one adjudicated category per
-  question using plan §7 categories. Raw double-label annotations and agreement
-  calculation belong to P1.
+- `--manual-categories` accepts a CSV with `query_id,category` and one plan §7
+  category per sampled question. The optional `label_source` defaults to
+  `manual`. The P1 file uses `worksheet` for the reconciled labels.
 - `--extraction-metrics`: JSON mapping split names to R3's metric objects, e.g.
   `{"dev": {"precision": 0.9, "recall": 0.8, "f1": 0.847, "scale": "fraction", "field_accuracy": {"yards": 0.95}}}`.
   Values are displayed as supplied; include their scale. R3 owns matching and
@@ -292,3 +300,45 @@ To verify a copy, append `--expect DIGEST_FROM_MANIFEST`. The same command on
 a single file uses standard SHA-256. For cross-platform transfers, preserve
 exact bytes. The delivered R2 training-input hashes match the local train/dev
 data and v1 records when reproduced with Windows CRLF newlines.
+
+## Phase 4 review
+
+Run from the project root with the original frozen inputs available locally.
+The current [tracker](report/progress.md) lists the owners and handoffs.
+
+### P1 question categories
+
+The [150 final labels](annotations/question_categories.csv) combine four
+worksheets. Two covered the same 50 questions and agreed on 42 before
+reconciliation (84%, Cohen’s κ = 0.803). See the [method](report/data_setup.md#question-categories),
+[agreement statistics](report/results/category_agreement.json) and
+[Table 4](report/results/tables.md#4_categories).
+
+With the original worksheets in `outputs/review/p1/returns/` and the eight
+decisions in `outputs/review/p1/adjudication.csv`, run
+`python -m src.analysis.manual_categories collect` to reproduce the labels
+and agreement statistics. Keep the original worksheets local. Use the table
+commands below to refresh Table 4 from the reconciled CSV.
+
+### P2 and extraction tables
+
+`python -m src.analysis.error_analysis` regenerates the three sampled review
+files under `outputs/review/`. Reviewers can look up the full passage, records,
+predictions and scores by query ID. The [case notes](annotations/error_review.csv)
+hold one explanation per unique ID. Only the 30 sampled routed C errors need a
+primary label. A/B cases use consistent, contradicted or inconclusive to
+describe whether the answer fits the serialized records.
+
+```bash
+python -m src.analysis.error_analysis --review
+python -m src.analysis.review_tables
+```
+
+The first command checks the notes and exports the P2 sample outcomes and
+labels. The second checks input hashes and verifies [R3’s test metrics](report/results/extraction_metrics_test.json)
+against the frozen records and approved gold. It combines the delivered test
+metrics with recomputed dev metrics for Table 6 and writes working tables
+to `outputs/tables/test/`. Inspect them,
+then run `python -m src.analysis.review_tables --publish` to update the copies
+in `report/results/`. This step preserves the published scores and includes
+the oracle and the P1 labels. It uses existing predictions throughout.

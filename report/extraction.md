@@ -1,4 +1,4 @@
-# Methods and internal-dev results
+# Event extraction methods and evaluation
 
 We scan each unique NFL passage for scoring phrases in narrative order. The extractor preserves character offsets in the original passage, numbers sentences from zero and events from one, and carries the most recent explicit quarter forward. Overtime is quarter five. Ordered regular expressions handle touchdown passes, scoring runs, field goals, enumerated field-goal distances, return touchdowns and explicit safeties. At the same start offset the longest matching phrase takes priority. Player names retain their surface forms. Unknown fields are null, including team throughout v1. The serializer emits ordered event summaries for System B.
 
@@ -36,15 +36,13 @@ V2 expands coordinated field goals and touchdown passes into individual records.
 | v1 | 39 | 41 | 72 | 95.1% | 54.2% | 69.0% |
 | v2 | 70 | 70 | 72 | 100% | 97.2% | 98.6% |
 
-We used these same ten passages to design the rules, so the improvement measures development progress. The held-out evaluation below measures generalization. The two implied touchdowns in `nfl_257` remain unmatched because a pass or run with yardage alone provides weak scoring evidence. Order agrees on 68 of 70 matches. All other evaluated fields agree on those matches, subject to the matching and null-agreement limitations above.
+We used these same ten passages to design the rules, so the improvement measures development progress. The held-out evaluation below uses separate passages. The two implied touchdowns in `nfl_257` remain unmatched because a pass or run with yardage alone provides weak scoring evidence. Order agrees on 68 of 70 matches. All other evaluated fields agree on those matches, subject to the matching and null-agreement limitations above.
 
 The first v2 pass produced 1,028 events and answered 21 of the 107 saved programs exactly. After R4’s review, we expanded possessive and coordinated kicks, alternative passing phrases, player names and end-zone recoveries. Missing yardage remains null. Evidence can include the preceding sentence for a shared kicker. The sentence index identifies the scoring clause.
 
-## R3 handoff after R4 review
+## Intermediate v2 development comparison
 
-Use records_dev.jsonl as the internal-dev input and rerun the latest System C with the same A fallback. Please review the 12 lost exact matches in changed_exact_matches.jsonl and the unresolved rows in review_replay.jsonl, especially full names versus surnames. Return any remaining extraction issues before freeze.
-
-The comparison uses the repository router and executor at 48ac97c, the original records from R4_dev_review.zip and the supplied A_dev.jsonl. R4’s newer local code may give different results. Across 4,146 dev questions, routed answers increased from 286 to 316. Exact match rose from 43.584% to 44.911% and F1 from 48.023% to 49.354%. There were 67 gains and 12 losses in exact match.
+This comparison used the router and executor at `48ac97c`, the original records from `R4_dev_review.zip` and the supplied `A_dev.jsonl`. Across 4,146 dev questions, routed answers increased from 286 to 316. Exact match rose from 43.584% to 44.911% and F1 from 48.023% to 49.354%. There were 67 gains and 12 losses in exact match.
 
 Separately, replaying the saved programs for 88 original and 19 follow-up extraction questions without fallback yielded 0 exact matches with v1 and 67 with v2. Of the 40 remaining questions, 24 returned a different answer, 15 abstained as unsupported and one lacked a required field. Answer mismatches can involve name matching, answer formatting, ambiguous scoring context or missing plays. Replay does not establish that each record is correct.
 
@@ -70,9 +68,9 @@ The metrics file can be passed directly to make_tables.py with --extraction-metr
 
 296 passages, 1,231 events. SHA-256 bc74f669e7d65adeb20c622be44aeb7fed51cd05b5b94fd8478ebe3ed1c19171
 
-Relative to 6d062ff, two passages changed. Added Jed Collins's Q2 1-yard rushing touchdown (nfl_2261) and Prater's Q4 48-yard field goal (nfl_2745). The 43-yard attempt was void. R4's reported 90/107 and 45.90 EM / 50.33 F1 apply to the previous records. R4 reran System C with the final records.
+Relative to 6d062ff, two passages changed. Added Jed Collins's Q2 1-yard rushing touchdown (nfl_2261) and Prater's Q4 48-yard field goal (nfl_2745). The 43-yard attempt was void. R4's reported 90/107 and 45.90 EM / 50.33 F1 apply to the previous records. With the final records and frozen routing policy, System C scored [45.95 EM / 50.38 F1](data_setup.md#final-pre-freeze-system-c-comparison) on internal dev.
 
-## Held-out extraction results
+## Held-out extraction results (R3.8)
 
 On the 20 annotated test passages, the frozen extractor matched 111 of 167 gold events and produced 114 predictions. Precision was **97.37%**, recall **66.47%** and F1 **79.00%**. The 56 unmatched references account for most of the errors, alongside three unmatched predictions. The 98.6% dev F1 came from ten passages used to refine the rules, which limits comparison with held-out performance.
 
@@ -81,3 +79,9 @@ Among the 111 matched events, quarter agreed for 108 (97.30%), sentence index fo
 The official records matched the [freeze manifest](results/freeze_manifest.json). The evaluator from v-freeze (4472e44) scored the released annotations from dcbb940. The [metrics JSON](results/extraction_metrics_test.json) uses fractions.
 
     python -m src.extraction.eval_extraction --gold annotations/gold_events_test.jsonl --pred data/processed/records_test.jsonl --split test
+
+The 56 unmatched references included 20 field goals, 18 passing touchdowns,
+12 rushing touchdowns and six other events. R1 reproduced the delivered
+metrics from the frozen records. [Table 6](results/tables.md#6_extraction)
+reports both splits as fractions. The [error review](error_analysis.md)
+examines how missing events affect QA.

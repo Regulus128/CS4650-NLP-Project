@@ -1,0 +1,27 @@
+{
+  "n": 50,
+  "agreements": 42,
+  "observed": 0.84,
+  "chance": 0.1892,
+  "cohen_kappa": 0.8026640355204736,
+  "raw_sha256": {
+    "worksheet_1": "ad9627fdaa1be0d2d49bacbef70e05dd2990352da9da1daddb77d9c12718ae55",
+    "worksheet_2": "3f2f9a628faa53dd14cd73d572621bbb23a2bef94400f692fee359a2a2abbaf7",
+    "worksheet_3": "6b123d59cb933c49a3a574160e4c3ecdc0bcfe5dfa3a8a0ce0347876bd0f4541",
+    "worksheet_4": "b243acbbe50be73e166f4e4500de66e2d5692349a0dd82c62804d0c6d425397d"
+  },
+  "method": "worksheet_agreement",
+  "limitation": "Agreement compares the two original worksheets on 50 shared questions before reconciliation. Reviewer independence is unverified.",
+  "disagreements": 8,
+  "category_counts": {
+    "arithmetic": 22,
+    "compare/superlative": 37,
+    "count": 34,
+    "lookup": 32,
+    "multi-step": 8,
+    "ordering": 15,
+    "other": 2
+  },
+  "adjudicated_count": 150,
+  "categories_sha256": "468a6a465cd327f08be7ca503a72c7d129db38baeb31f24d53711fe60081342c"
+}

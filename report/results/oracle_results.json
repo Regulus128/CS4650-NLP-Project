@@ -1,0 +1,76 @@
+{
+  "frozen_commit": "4472e446c4e6887fb3d940457c2255d85738e12c",
+  "approved_gold_release": "dcbb940d23289ddab43628c4fc537a50bd5fc831",
+  "routing_policy": {
+    "enabled_templates": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T7"
+    ],
+    "fallback": "A"
+  },
+  "gold_passages": 20,
+  "sha256": {
+    "A_test.jsonl": "c1789839efeb23f143448667f49661f03a0f13bc1a6f65e9a89dd89dca8115ad",
+    "C_test.jsonl": "be21ac403ea95459212a626596b2b73079b3fa28a3f409c6d8542ab4b7706fa6",
+    "test.jsonl": "b201f8f7a492931aa2dac01509206518e6724d04155b5ba85237b13f261d5be6",
+    "gold_events_test.jsonl": "4881b402c03fbc9117c1ee5ae34e1f382a12eb0641880c50b8885873479d74bf",
+    "C_oracle_test.jsonl": "e9c492d1dca78fa53d3c13bab7cfd99797cb2149955e0352be6a533492b21706"
+  },
+  "C_oracle_comparison": {
+    "scope": "All questions from the same approved gold-record passages",
+    "C_routed": 41,
+    "C_oracle_routed": 45,
+    "gain_percentage_points": {
+      "em": 1.8927444794952706,
+      "f1": 1.8927444794952706
+    },
+    "paired_comparison_c_oracle_minus_c": {
+      "n": 317,
+      "direction": "second system minus first system",
+      "units": "percentage points",
+      "f1_difference": 1.8927444794952681,
+      "f1_ci95": [
+        0.6309148264984227,
+        3.4700315457413247
+      ],
+      "bootstrap": {
+        "resamples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "method": "paired percentile"
+      },
+      "mcnemar": {
+        "a_only_correct": 0,
+        "b_only_correct": 6,
+        "p_value": 0.03125
+      }
+    }
+  },
+  "7_oracles": {
+    "C_oracle_status": "provided",
+    "router_oracle_note": "Independent per-question maxima for EM/F1; an upper bound, not a deployable router.",
+    "rows": [
+      {
+        "system": "Router-oracle",
+        "n": 2796,
+        "em": 58.8340486409156,
+        "f1": 60.34263233190272
+      },
+      {
+        "system": "C (oracle passages)",
+        "n": 317,
+        "em": 56.15141955835962,
+        "f1": 57.66876971608833
+      },
+      {
+        "system": "C-oracle",
+        "n": 317,
+        "em": 58.04416403785489,
+        "f1": 59.5615141955836
+      }
+    ]
+  }
+}

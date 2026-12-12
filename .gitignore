@@ -6,6 +6,14 @@
 /[ABC]_dev.jsonl
 /B_dev_v2.jsonl
 /[ABC]_test.jsonl
+/C_oracle_test.jsonl
+/records_test.jsonl
+/oracle_results.json
+/extraction_metrics_test.json
+/R[1-4].csv
+/R[1-4]_labeled.csv
+/R[1-4].zip
+/tables.json
 /tables.md
 /R3_dev_records/
 /R2_training_results/
