@@ -54,9 +54,9 @@ in this checkout; it does not imply a teammate has done no work elsewhere.
 | R3.4 Train/dev records | Complete | 2,663 train and 296 dev passage rows; generation commands in report/extraction.md | Used for System B and the initial C dev run |
 | R3.5 Extraction eval | Complete | Dev F1 rose from 0.6903 to 0.9859 on the same 10 tuning passages | See [extraction report](extraction.md) |
 | R3.6 Extractor v2 | Complete | Final records at `de9ed7d` contain 1,231 events across 296 dev passages. R1 verified the delivered digest and replayed C. | Generate test records after F. |
-| R3 report draft | Complete | [Extraction methods, reviewed dev evaluation and final record digest](extraction.md) | Add held-out metrics after R3.8. |
+| R3 report draft | Complete | [Extraction methods, reviewed dev evaluation and final record digest](extraction.md) | Held-out results included. |
 | R3.7 Test records | Complete | R1 ran the tagged extractor once. All 880 events across 188 passages passed structural validation. | Share records with R2, R3 and R4. |
-| R3.8 Test extraction metrics | Not reported | Evaluate the extracted records against released event gold and send metrics to R1. | R3.7 and G are complete. |
+| R3.8 Test extraction metrics | Complete | [Test metrics](results/extraction_metrics_test.json) on 20 passages. Precision 97.37%, recall 66.47%, F1 79.00%. | R1 can include these in the final tables. |
 
 ## R4 — Parsing, execution and routing
 
@@ -103,7 +103,7 @@ and validation output identify the file R1 approved on December 10.
 
 1. **R1** — distribute the verified records and hashes. Send C_test and A_test to R4 for diagnostics.
 2. **All** — complete P1 categorization and P2 error analysis using the frozen inputs.
-3. **R3 and R4** — run extraction evaluation and oracle diagnostics respectively. Send diagnostic results to R1 for the remaining tables.
+3. **R3 and R4** — provide R1 with the extraction metrics and oracle diagnostics for the remaining tables.
 
 R1 derived the expected directory digests from R2’s eight reported per-file
 hashes for each checkpoint. R2 can verify the bytes with
