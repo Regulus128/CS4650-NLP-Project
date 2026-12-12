@@ -42,7 +42,7 @@ in this checkout; it does not imply a teammate has done no work elsewhere.
 | R2.3 A_dev | Complete | `A_dev.jsonl` generated and delivered via Teams. | None |
 | R2.4 B training + B_dev | Complete | The refreshed B delivery covers all 4,146 dev IDs. File-based EM/F1 is 45.13/49.58. | Preserve checkpoint for R2.6. |
 | R2.5 Report | Complete | Related Work, neural model Methods, training configuration and development results documented in `report/neural_models.md`. | None |
-| R2.6 Test predictions | Complete | R1 verified both supplied hashes and all 2,796 IDs for each of A_test and B_test. | Ready for R1.7. |
+| R2.6 Test predictions | Complete | R1 verified both supplied hashes and all 2,796 IDs for each of A_test and B_test. | Included in the main test tables. |
 
 ## R3 — Event extraction
 
@@ -56,7 +56,7 @@ in this checkout; it does not imply a teammate has done no work elsewhere.
 | R3.6 Extractor v2 | Complete | Final records at `de9ed7d` contain 1,231 events across 296 dev passages. R1 verified the delivered digest and replayed C. | Generate test records after F. |
 | R3 report draft | Complete | [Extraction methods, reviewed dev evaluation and final record digest](extraction.md) | Add held-out metrics after R3.8. |
 | R3.7 Test records | Complete | R1 ran the tagged extractor once. All 880 events across 188 passages passed structural validation. | Share records with R2, R3 and R4. |
-| R3.8 Test extraction metrics | Waiting | Send metric JSON to R1 | R3.7, G |
+| R3.8 Test extraction metrics | Not reported | Evaluate the extracted records against released event gold and send metrics to R1. | R3.7 and G are complete. |
 
 ## R4 — Parsing, execution and routing
 
@@ -69,7 +69,7 @@ in this checkout; it does not imply a teammate has done no work elsewhere.
 | R4.5 Dev error loop | Complete | Both error reviews delivered. T1, T2, T3, T4 and T7 enabled with A fallback. Each enabled template exceeded A’s exact match on its routed dev questions. | Record policy in manifest. |
 | R4 report drafts | Not reported | Intro/hypotheses and QA Methods not supplied | Intro can start now; Methods uses R4.4 |
 | R4.6 C_test | Complete | R1 ran the frozen policy once. 323 routed answers and 2,473 verified A fallbacks. | Share C_test with R4 for diagnostics. |
-| R4.7 Oracles | Waiting | Send C-oracle and router-oracle artifacts to R1 | R4.6, G |
+| R4.7 Oracles | In progress | R1 computed the router-oracle upper bound. R4’s C-oracle results are pending. | R4.6 and G are complete. |
 
 ## Shared milestones
 
@@ -77,7 +77,7 @@ in this checkout; it does not imply a teammate has done no work elsewhere.
 |---|---|---|
 | K Kickoff | In progress (administrative confirmation) | All four roles have delivered work, the shared formats are in use, and GPU training and repository setup are complete. Deadline and stand-up arrangements from §11 are unconfirmed in the repository. |
 | F Freeze | Complete | Annotated tag `v-freeze` pins the reviewed code and approved gold hash. See the [manifest](results/freeze_manifest.json). |
-| P1 Manual categories | Waiting | After F: 150 questions, 50 double-labeled, Cohen's κ and adjudicated labels |
+| P1 Manual categories | Not reported | Ready for sampling under §7.1. 150 questions, 50 double-labeled, Cohen's κ and adjudicated labels |
 | P2 Error analysis | Not started | Ready for sampling under plan §7.2. Use frozen predictions and routed IDs. |
 | P3 Final report sections | Waiting | R1.7, P1, P2 and owner drafts |
 | P4 Submission | Waiting | P3, number checks, proofreading and final reproducibility review |
