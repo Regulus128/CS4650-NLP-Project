@@ -1043,6 +1043,119 @@
         }
       ],
       "scope": "AI review of 30 sampled routed C exact-match errors, one primary label per ID"
+    },
+    "9_hypothesis_subsets": {
+      "scope": "Primary answer types. Spans include single and multiple spans. Routing is defined by C.",
+      "rows": [
+        {
+          "subset": "H2 numeric",
+          "system": "A",
+          "n": 1788,
+          "em": 49.608501118568235,
+          "f1": 49.724272930648766,
+          "em_difference_vs_A": 0.0,
+          "f1_difference_vs_A": 0.0
+        },
+        {
+          "subset": "H2 numeric",
+          "system": "B",
+          "n": 1788,
+          "em": 49.10514541387025,
+          "f1": 49.238255033557046,
+          "em_difference_vs_A": -0.503355704697988,
+          "f1_difference_vs_A": -0.4860178970917204
+        },
+        {
+          "subset": "H2 numeric",
+          "system": "C",
+          "n": 1788,
+          "em": 49.49664429530201,
+          "f1": 49.6079418344519,
+          "em_difference_vs_A": -0.1118568232662227,
+          "f1_difference_vs_A": -0.11633109619686621
+        },
+        {
+          "subset": "H2 routed numeric",
+          "system": "A",
+          "n": 243,
+          "em": 83.95061728395062,
+          "f1": 83.98353909465021,
+          "em_difference_vs_A": 0.0,
+          "f1_difference_vs_A": 0.0
+        },
+        {
+          "subset": "H2 routed numeric",
+          "system": "B",
+          "n": 243,
+          "em": 83.1275720164609,
+          "f1": 83.1275720164609,
+          "em_difference_vs_A": -0.823045267489718,
+          "f1_difference_vs_A": -0.855967078189309
+        },
+        {
+          "subset": "H2 routed numeric",
+          "system": "C",
+          "n": 243,
+          "em": 83.1275720164609,
+          "f1": 83.1275720164609,
+          "em_difference_vs_A": -0.823045267489718,
+          "f1_difference_vs_A": -0.855967078189309
+        },
+        {
+          "subset": "H4 heuristic lookup spans",
+          "system": "A",
+          "n": 281,
+          "em": 68.68327402135232,
+          "f1": 74.45195729537366,
+          "em_difference_vs_A": 0.0,
+          "f1_difference_vs_A": 0.0
+        },
+        {
+          "subset": "H4 heuristic lookup spans",
+          "system": "B",
+          "n": 281,
+          "em": 69.3950177935943,
+          "f1": 75.29537366548043,
+          "em_difference_vs_A": 0.7117437722419879,
+          "f1_difference_vs_A": 0.8434163701067661
+        },
+        {
+          "subset": "H4 heuristic lookup spans",
+          "system": "C",
+          "n": 281,
+          "em": 68.68327402135232,
+          "f1": 74.45195729537366,
+          "em_difference_vs_A": 0.0,
+          "f1_difference_vs_A": 0.0
+        },
+        {
+          "subset": "H4 reviewed lookup spans",
+          "system": "A",
+          "n": 21,
+          "em": 42.857142857142854,
+          "f1": 54.04761904761905,
+          "em_difference_vs_A": 0.0,
+          "f1_difference_vs_A": 0.0
+        },
+        {
+          "subset": "H4 reviewed lookup spans",
+          "system": "B",
+          "n": 21,
+          "em": 52.38095238095238,
+          "f1": 66.76190476190476,
+          "em_difference_vs_A": 9.523809523809526,
+          "f1_difference_vs_A": 12.714285714285708
+        },
+        {
+          "subset": "H4 reviewed lookup spans",
+          "system": "C",
+          "n": 21,
+          "em": 42.857142857142854,
+          "f1": 54.04761904761905,
+          "em_difference_vs_A": 0.0,
+          "f1_difference_vs_A": 0.0
+        }
+      ]
     }
   },
   "inputs": {

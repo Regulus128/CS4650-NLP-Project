@@ -157,3 +157,22 @@ scope: AI review of 30 sampled routed C exact-match errors, one primary label pe
 | name mismatch | 2 |
 | spurious record | 1 |
 | wrong field value | 1 |
+
+## 9_hypothesis_subsets
+
+scope: Primary answer types. Spans include single and multiple spans. Routing is defined by C.
+
+| subset | system | n | em | f1 | em_difference_vs_A | f1_difference_vs_A |
+| --- | --- | --- | --- | --- | --- | --- |
+| H2 numeric | A | 1788 | 49.608501118568235 | 49.724272930648766 | 0.0 | 0.0 |
+| H2 numeric | B | 1788 | 49.10514541387025 | 49.238255033557046 | -0.503355704697988 | -0.4860178970917204 |
+| H2 numeric | C | 1788 | 49.49664429530201 | 49.6079418344519 | -0.1118568232662227 | -0.11633109619686621 |
+| H2 routed numeric | A | 243 | 83.95061728395062 | 83.98353909465021 | 0.0 | 0.0 |
+| H2 routed numeric | B | 243 | 83.1275720164609 | 83.1275720164609 | -0.823045267489718 | -0.855967078189309 |
+| H2 routed numeric | C | 243 | 83.1275720164609 | 83.1275720164609 | -0.823045267489718 | -0.855967078189309 |
+| H4 heuristic lookup spans | A | 281 | 68.68327402135232 | 74.45195729537366 | 0.0 | 0.0 |
+| H4 heuristic lookup spans | B | 281 | 69.3950177935943 | 75.29537366548043 | 0.7117437722419879 | 0.8434163701067661 |
+| H4 heuristic lookup spans | C | 281 | 68.68327402135232 | 74.45195729537366 | 0.0 | 0.0 |
+| H4 reviewed lookup spans | A | 21 | 42.857142857142854 | 54.04761904761905 | 0.0 | 0.0 |
+| H4 reviewed lookup spans | B | 21 | 52.38095238095238 | 66.76190476190476 | 9.523809523809526 | 12.714285714285708 |
+| H4 reviewed lookup spans | C | 21 | 42.857142857142854 | 54.04761904761905 | 0.0 | 0.0 |

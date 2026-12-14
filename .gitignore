@@ -18,6 +18,7 @@
 /R3_dev_records/
 /R2_training_results/
 /R2_checkpoint_hashes.csv
+/CS4650_Final_Report
 
 # Local Python environment and caches
 /.venv/

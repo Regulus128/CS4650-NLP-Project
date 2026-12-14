@@ -1,0 +1,61 @@
+{
+  "scope": "Development questions used for template selection. F1 differences are percentage points. Intervals do not adjust for selection.",
+  "input_sha256": {
+    "data/processed/dev.jsonl": "c8daf2a74e96cd86944f8cd7967fa196f77b6f6af6fd34e22e21966fc12b8527",
+    "outputs/predictions/A_dev.jsonl": "085d956c4ed5c14c90dbc68da7545458b153ac7345700119144fbb50482fd169",
+    "outputs/predictions/C_dev.jsonl": "12208a25b017f08bf7e322ed7bfdef634f551c3da68e6c230a3a0a21d3e99484"
+  },
+  "C_vs_A": {
+    "n": 4146,
+    "direction": "second system minus first system",
+    "units": "percentage points",
+    "f1_difference": 0.6915098890496865,
+    "f1_ci95": [
+      0.3219971056439942,
+      1.0615050651230102
+    ],
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "method": "paired percentile"
+    },
+    "mcnemar": {
+      "a_only_correct": 21,
+      "b_only_correct": 49,
+      "p_value": 0.001093244972968613
+    }
+  },
+  "routed_by_template": [
+    {
+      "template_id": "T1",
+      "n": 181,
+      "A_exact_matches": 157,
+      "C_exact_matches": 159
+    },
+    {
+      "template_id": "T2",
+      "n": 50,
+      "A_exact_matches": 33,
+      "C_exact_matches": 34
+    },
+    {
+      "template_id": "T3",
+      "n": 46,
+      "A_exact_matches": 38,
+      "C_exact_matches": 39
+    },
+    {
+      "template_id": "T4",
+      "n": 111,
+      "A_exact_matches": 77,
+      "C_exact_matches": 96
+    },
+    {
+      "template_id": "T7",
+      "n": 10,
+      "A_exact_matches": 4,
+      "C_exact_matches": 9
+    }
+  ]
+}

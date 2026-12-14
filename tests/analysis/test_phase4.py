@@ -90,3 +90,19 @@ def test_invalid_manual_labels_are_rejected(tmp_path, value):
     path.write_text(f"query_id,category\n1,{value}\n")
     with pytest.raises(ValueError):
         p1.read_labels(path, ["1"])
+
+
+def test_hypothesis_subsets_share_c_routing_and_separate_lookup_sources():
+    from src.analysis.review_tables import hypothesis_subsets
+
+    gold = {str(i): dict(query_id=str(i), passage_id="p", answer_type=kind,
+                         question="Who scored?" if i != 3 else "Who scored first?", answers=[["1"]])
+            for i, kind in enumerate(["number", "number", "span", "spans", "date"])}
+    predictions = {s: {q: dict(query_id=q, prediction=["0" if s == "B" and q == "0" else "1"],
+                              routed=s == "C" and q == "0") for q in gold} for s in "ABC"}
+    manual = [dict(query_id=q, category="lookup") for q in ("0", "3", "4")]
+    result = hypothesis_subsets(gold, predictions, manual)
+    for system in "ABC":
+        rows = [r for r in result["rows"] if r["system"] == system]
+        assert [r["n"] for r in rows] == [2, 1, 1, 1]
+        assert rows[1]["em_difference_vs_A"] == (-100 if system == "B" else 0)

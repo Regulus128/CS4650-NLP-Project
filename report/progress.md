@@ -1,10 +1,10 @@
 # Project progress
 
-Last updated: **December 11, 2026**. Task IDs and dependencies follow
+Last updated: **December 14, 2026**. Task IDs and dependencies follow
 [plan.md](../plan.md). This file is the shared progress tracker; the README
 contains setup, usage, and [integration contracts](../README.md#table-input-contracts).
 
-**Phase 4 is open.** Use `v-freeze` (4472e44) for test runs. All three prediction files and extracted records are verified. All [eight test tables](results/tables.md) are available. Table 4 includes the reconciled P1 worksheets. The team can start P3 while R4 finishes the remaining drafts.
+**Phase 4 is open.** Use `v-freeze` (4472e44) for test runs. All three prediction files and extracted records are verified. All [nine test tables](results/tables.md) are available. Table 4 includes the reconciled P1 worksheets.
 
 ## How to update
 
@@ -31,7 +31,7 @@ in this checkout; it does not imply a teammate has done no work elsewhere.
 | R1.6 Tables + dev dry run | Complete | Replayed all 4,146 final C predictions, verified all 3,748 fallbacks and reproduced R4’s supplied tables. Full dev tables and input hashes in `outputs/dev_audit/`. | Selected policy frozen at F. |
 | R1 report drafts | Complete (drafts) | [Data/metric/Setup draft](data_setup.md) | Data, metrics, hardware, run settings and initial and final-policy dev comparisons integrated |
 | G Gold release | Released | Approved event file published on main after F. | Used in R3.8 and R4.7. |
-| R1.7 Test evaluation | Complete | [Test results](results/tables.md) and paired comparisons verified on all 2,796 questions. | All eight tables ready for P3. |
+| R1.7 Test evaluation | Complete | [Test results](results/tables.md) and paired comparisons verified on all 2,796 questions. | Includes supplemental H2/H4 results. |
 
 ## R2 — Neural models
 
@@ -67,7 +67,7 @@ in this checkout; it does not imply a teammate has done no work elsewhere.
 | R4.3 Executor | Complete | `src/qa/executor.py` uses R3's `EventRecord` schema. Hand-written record tests cover core operations and abstentions | The tie-policy comparison from plan §5 has no recorded result. |
 | R4.4 Router + C_dev | Complete | Verified the final C file from `bb5f688` against the merged code at `c645bc6` and R3’s final records. | Included in the freeze. |
 | R4.5 Dev error loop | Complete | Both error reviews delivered. T1, T2, T3, T4 and T7 enabled with A fallback. Each enabled template exceeded A’s exact match on its routed dev questions. | Policy recorded in the freeze manifest. |
-| R4 report drafts | Not reported | Intro/hypotheses and QA Methods not supplied | Intro can start now; Methods uses R4.4 |
+| R4 report drafts | Complete (drafts) | Introduction, hypotheses and hybrid QA methods integrated. | Team review |
 | R4.6 C_test | Complete | R1 ran the frozen policy once. 323 routed answers and 2,473 verified A fallbacks. | Used in R4.7. |
 | R4.7 Oracles | Complete | R1 reproduced all 317 oracle rows and the paired comparison. [Oracle results](results/oracle_results.json) | Included in Table 7. |
 
@@ -79,12 +79,12 @@ in this checkout; it does not imply a teammate has done no work elsewhere.
 | F Freeze | Complete | Annotated tag `v-freeze` pins the reviewed code and approved gold hash. See the [manifest](results/freeze_manifest.json). |
 | P1 Question categories | Worksheets reconciled | [150 labels](../annotations/question_categories.csv) in [Table 4](results/tables.md#4_categories). Agreement before reconciliation was 42/50 (84%), κ = 0.803. [Method and limitations](data_setup.md#question-categories) |
 | P2 Error analysis | Complete (AI review) | [Reviewed all three samples](error_analysis.md) covering 50 A/C disagreements, 30 routed errors and 20 A/B disagreements. Table 8 and four examples available. |
-| P3 Final report sections | Not started | Results, analysis and limitations can start. R4’s introduction and QA methods are still needed for integration. |
+| P3 Final report sections | In progress | Integrated draft revised after feedback. Final team review pending. |
 | P4 Submission | Waiting | P3, number checks, proofreading and final reproducibility review |
 
 ## Validation and local artifacts
 
-- **165 automated tests pass in the R1 checkout**, including official metric parity, deterministic
+- **166 automated tests pass in the R1 checkout**, including official metric parity, deterministic
   splits, subset alignment, bootstrap/McNemar checks, and CLI integration.
 - Template tests cover `T1`–`T10` validation, matched-but-abstained questions,
   routed subsets, and missing metadata rejection.
@@ -101,8 +101,8 @@ and validation output identify the file R1 approved on December 10.
 
 ## Next handoffs
 
-1. **R4** — supply the introduction, hypotheses and QA methods. Confirm template priorities and the status of the tie-policy comparison.
-2. **All** — draft P3 using the [tables](results/tables.md) and [error analysis](error_analysis.md). Include the worksheet agreement scope for P1 and the single-review limitation for P2.
+1. **All** — review the paper, citations and disclosures against the course instructions.
+2. **R1** — insert the video link, check playback permissions and confirm all four members on Gradescope.
 
 R1 derived the expected directory digests from R2’s eight reported per-file
 hashes for each checkpoint. R2 can verify the bytes with
@@ -128,7 +128,7 @@ hashes for each checkpoint. R2 can verify the bytes with
 | 2026-12-10 | R2 | Merged neural pipeline and report in PR #2 (`0c0ebd4`). Training summaries select step 3510 for both systems. | R2.5 draft available. Per-file checkpoint hashes provided locally for F. |
 | 2026-12-10 | R4 / R1 | Integrated System C on main in `f6f52f6` and ran the router with R2’s A fallback and R3’s v1 records. | 286 routed, 3,860 fallbacks. All fallback answers matched A. Abstentions comprised 3,602 no parse, 170 no records, 78 unsupported, 9 missing field and 1 tie. |
 | 2026-12-10 | R1 | Completed the initial real A/B/C dev table run and generated R4’s routing review queue. | 4,146 aligned questions and 136 routed C errors. R4 owns the labels and final policy. |
-| 2026-12-10 | R1 | Completed a passage-first review and reconciled all 20 sealed passages. Preserved the draft, completed worksheet and adjudication notes privately. | 167 events validated. Reviewed SHA-256 recorded above. |
+| 2026-12-10 | R1 | Approved the reconciled annotations after a second model-generated pass over all 20 sealed passages. Preserved the draft, completed worksheet and adjudication notes privately. | 167 events validated. Reviewed SHA-256 recorded above. |
 | 2026-12-10 | R1 | Closed R1.5. | Verified the approved file against the recorded SHA-256. G awaits F. |
 | 2026-12-10 | R1 | Prepared `outputs/handoffs/R4_dev_review.zip` with the review queue, paired tables, internal-dev questions and records, and train template statistics. Ready to send to R4. | Regenerated the queue and tables from the delivered A/B files in a clean working directory. Both matched byte for byte. |
 | 2026-12-10 | R3 | Reviewed the dev annotations and incorporated both R4 extraction reviews in `6d062ff`. | On the ten tuning passages, 70 of 72 reference events matched. |
@@ -148,3 +148,4 @@ hashes for each checkpoint. R2 can verify the bytes with
 | 2026-12-11 | R1 | Reviewed 86 distinct IDs across 100 P2 sample positions. | Exported 30 taxonomy labels and four illustrative cases. |
 | 2026-12-11 | P1 | Reconciled eight differences across 50 shared questions. | Verified 150 unique IDs and updated Table 4 for all systems. |
 | 2026-12-11 | R3 / R1 | Integrated the R3.8 delivery after verifying every metric against frozen records and approved gold. | Table 6 values unchanged. |
+| 2026-12-14 | R1 | Integrated review feedback and added reproducible [H2/H4 subset scores](results/tables.md#9_hypothesis_subsets). | Original eight result tables unchanged. |

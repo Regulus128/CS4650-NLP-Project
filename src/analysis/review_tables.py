@@ -7,7 +7,7 @@ from src.analysis.error_analysis import RESULTS, TAXONOMY, sample, samples, veri
 from src.analysis.make_tables import build_tables, csv_rows, render_markdown
 from src.analysis.manual_categories import LABELS, SUMMARY, single_summary, validate_labels
 from src.data.prepare import sha256
-from src.eval.evaluate import load_jsonl, write_json
+from src.eval.evaluate import aggregate, load_jsonl, score_rows, write_json
 from src.extraction.eval_extraction import evaluate, load
 
 
@@ -49,6 +49,31 @@ def manual_inputs(gold):
     return rows, stats
 
 
+def hypothesis_subsets(gold, predictions, manual):
+    """Use primary answer types and identical IDs across systems for H2/H4."""
+    scores = {s: score_rows(list(gold.values()), list(rows.values()))
+              for s, rows in predictions.items()}
+    numbers = {r["query_id"] for r in scores["A"] if r["answer_type"] == "number"}
+    spans = {r["query_id"] for r in scores["A"] if r["answer_type"] in {"span", "spans"}}
+    routed = {r["query_id"] for r in scores["C"] if r["routed"]}
+    subsets = {
+        "H2 numeric": numbers,
+        "H2 routed numeric": numbers & routed,
+        "H4 heuristic lookup spans": spans & {r["query_id"] for r in scores["A"] if r["category"] == "lookup"},
+    }
+    if manual:
+        subsets["H4 reviewed lookup spans"] = spans & {r["query_id"] for r in manual if r["category"] == "lookup"}
+    rows = []
+    for subset, ids in subsets.items():
+        metrics = {s: aggregate([r for r in items if r["query_id"] in ids]) for s, items in scores.items()}
+        for system, values in metrics.items():
+            delta = {f"{key}_difference_vs_A": values[key] - metrics["A"][key] if ids else None
+                     for key in ("em", "f1")}
+            rows.append(dict(subset=subset, system=system, **values, **delta))
+    return {"scope": "Primary answer types. Spans include single and multiple spans. Routing is defined by C.",
+            "rows": rows}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--publish", action="store_true", help="Also update the reviewed copies in report/results")
@@ -82,6 +107,7 @@ def main():
                           seed=inputs["seed"], resamples=inputs["resamples"])
     report["inputs"] = inputs
     tables = report["tables"]
+    tables["9_hypothesis_subsets"] = hypothesis_subsets(gold, predictions, manual)
     for key in ("1_data", "2_main", "3_routed", "5_templates", "7_oracles"):
         if tables[key] != previous["tables"][key]:
             raise ValueError(f"Published results changed in {key}")
