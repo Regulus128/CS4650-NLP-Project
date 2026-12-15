@@ -1,5 +1,7 @@
 # Role 2 — Windows / RTX 5070
 
+> Archived project notes. For the final results and current instructions, see the [project overview](../README.md).
+
 Run these commands from the repository root to reproduce the System A and B training runs.
 
 ## 1. Install
@@ -7,7 +9,7 @@ Run these commands from the repository root to reproduce the System A and B trai
 Install 64-bit Python 3.11 from https://www.python.org/downloads/ if `py -3.11 --version` fails. Update the NVIDIA driver if needed. Open Windows PowerShell in the repository root. Run:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\setup_r2.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\setup_r2.ps1
 $py = '.\.venv-r2\Scripts\python.exe'
 ```
 
@@ -86,7 +88,7 @@ Use the same model and training hyperparameters as the selected A run, adding th
 
 Before F, send R1 the directory fingerprints of both selected checkpoints.
 Keep each checkpoint’s parent `run_config.json` available for the prediction
-CLI. [Checkpoint fingerprint instructions](README.md#checkpoint-fingerprints-at-freeze)
+CLI. [Checkpoint fingerprint instructions](workflow.md#checkpoint-fingerprints-at-freeze)
 
 ## 7. After team freeze ONLY
 

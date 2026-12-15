@@ -1,5 +1,7 @@
 # Project Plan — Sports QA with Structured Event Extraction & Numerical Reasoning
 
+> Archived project notes. For the final results and current instructions, see the [project overview](../README.md).
+
 **Team:** Tam Le Nguyen, Wenwei Xu, Padmanaban Saravanan, Zayd Patel
 **Dataset:** DROP, NFL subset
 **Timeline:** 2 weeks. Work is ordered by **task dependencies** (§2), not by dates: start a task as soon as everything it waits on is done.

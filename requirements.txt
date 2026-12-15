@@ -4,7 +4,7 @@ scipy>=1.10,<2
 pandas>=2,<3
 scikit-learn>=1.4,<2
 
-# Neural models. setup_r2.ps1 installs the CUDA build of this torch version first.
+# Neural models. scripts/setup_r2.ps1 installs the CUDA build of this torch version first.
 torch==2.7.1
 transformers==4.52.4
 datasets==3.6.0

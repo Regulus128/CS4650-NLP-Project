@@ -18,7 +18,10 @@
 /R3_dev_records/
 /R2_training_results/
 /R2_checkpoint_hashes.csv
-/CS4650_Final_Report
+
+# Local paper sources and builds
+/CS4650_Final_Report/
+/CS4650_Final_Report.zip
 
 # Local Python environment and caches
 /.venv/
@@ -34,6 +37,7 @@ __pycache__/
 .env.*
 !.env.example
 
-# Sealed annotations (gold released explicitly in task G with git add -f)
+# Private worksheets and review notes. Only the approved test gold is public.
 /annotations/*test*
+!/annotations/gold_events_test.jsonl
 /annotations/*sealed*

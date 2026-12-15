@@ -1,4 +1,4 @@
-# Data, evaluation, and experimental setup (R1 draft)
+# Data, evaluation, and experimental setup
 
 ## Data
 
@@ -28,7 +28,7 @@ Source archive SHA-256:
 `39d2278a29fd729de301b111a45f434c24834f40df8f4ff116d864589e3249d6`.
 Source JSON hashes, counts, and split settings are saved in
 `outputs/data_stats.json`. Dataset and evaluator provenance are documented in
-the README and `src/eval/UPSTREAM.md`.
+the [reproduction guide](../docs/reproduction.md) and [evaluator notes](../src/eval/UPSTREAM.md).
 
 ## Metrics
 
@@ -49,7 +49,7 @@ and incomplete number-word normalization.
 
 [Table 4](results/tables.md#4_categories) reports two breakdowns. Fixed
 question-text rules assign approximate categories to all 2,796 questions.
-For P1, we sampled 150 unique processed test IDs without replacement using
+We sampled 150 unique processed test IDs without replacement using
 `random.Random(42).sample(sorted(test_query_ids), 150)`.
 
 Four worksheets each covered 50 questions. Two covered the same 50 and
@@ -81,92 +81,56 @@ sampled question indices. Differences and interval bounds are reported in
 percentage points. The exact two-sided McNemar test conditions on discordant
 EM outcomes and uses a Binomial(n, 0.5) test; with no discordances, p=1.
 
-Question-level resampling follows the plan but does not model correlation among
-questions sharing a passage. Intervals are pointwise, not corrected for multiple
-comparisons. These limitations should accompany the final results.
+Question-level resampling does not model correlation among questions sharing
+a passage. The intervals are pointwise and do not adjust for multiple comparisons.
 
 Router-oracle reports the independent per-question maxima of A/C EM and F1 as
 an optimistic bound. C-oracle comparisons restrict ordinary C to precisely the
 same gold-record passages and require all questions from those passages.
 
-## Freeze and gold release protocol
+## Experiment controls
 
-R3/R4 use only train and internal dev before F; R1 keeps event-gold annotations
-sealed until G. Task F freezes extraction, QA, and baseline code, routing
-policy, and checkpoints after the real dev dry run. The checkpoint paths and
-hashes are recorded in `report/results/freeze_manifest.json`, and the reviewed
-revision receives the annotated `v-freeze` tag.
+We selected checkpoints, extraction rules and routing templates on training
+and internal development data. The [manifest](results/freeze_manifest.json)
+identifies the tagged inference code, model fingerprints, enabled templates
+and input hashes. We recorded the approved test event file’s hash before
+scoring and released the annotations after freezing these choices. A, B and C
+each produced one prediction file for the held-out split. The record oracle
+uses a separate prediction file.
 
-Test records (R3.7) and A predictions (R2.6) follow F. B predictions also require
-test records; C predictions (R4.6) require records and A's fallback predictions.
-Each test prediction file is generated once. R1 records the completed test
-event-gold SHA-256 before any test score is shown, then releases the gold under
-G after F and R1.5. G is independent of R1.7. R3.8 evaluates test extraction and
-R4.7 computes diagnostics after G.
-
-Before scoring, verify each input hash against the manifest. R1.7 can produce
-main tables while extraction/oracle inputs are pending, then regenerate tables
-from the same frozen predictions when they arrive. Generated working files
-remain in `outputs/`; reviewed final copies go in `report/results/`. Any
-post-freeze bug fix must document before/after results.
-
-Per-template analysis follows plan §4.4: `template_id` is T1–T10 whenever parsing
-matches, even if execution abstains, and null otherwise. We report both the
-matched-question and routed-question subsets, comparing all systems on the
-same IDs within each subset. Coverage uses all questions as the denominator;
-the within-template routing rate uses matched questions as the denominator.
+The parser records a template ID on a match even if execution abstains.
+We compare systems on the same IDs within each matched or routed subset.
+Coverage uses all questions as the denominator. Within-template routing
+rates use matched questions as the denominator.
 
 ## Model setup
 
-R2 trained separate T5-base models for A and B on an NVIDIA GeForce RTX 5070
+We trained separate T5-base models for A and B on an NVIDIA GeForce RTX 5070
 with PyTorch 2.7.1+cu128, BF16 and gradient checkpointing. Each run used seed
 42, AdamW at 1e-4, three epochs and an effective batch of 32 (four examples
 per microbatch, eight accumulation steps). Input sequences were limited to 512
 tokens and targets to 32. Both runs selected checkpoint step 3510 by internal-dev
 F1. Predictions used four beams and up to 32 generated tokens. Adding v1
 event records increased input truncation from 13.75% to 20.86% on train and
-from 15.61% to 28.32% on dev. These settings come from R2’s delivered run
-configurations and summaries. See [neural model methods](neural_models.md).
+from 15.61% to 28.32% on dev. See [neural model methods](neural_models.md).
 
-## Internal-dev comparisons before routing-policy selection
+## Development comparison
 
-We evaluated the delivered predictions on all 4,146 internal-dev questions.
-B gained 0.08 F1 points over A (95% paired interval −0.84 to +1.01, exact
-McNemar p = 1.00). Among the 2,590 primary number answers, F1 was 38.97 for
-A, 39.10 for B and 36.53 for C. These results give little evidence of a numeric
-gain from adding event text to T5 in this run.
-
-The initial C router used the executor for 286 questions (6.90%). On those IDs
-it corrected 16 of A’s mistakes and lost 86 exact matches that A had answered
-correctly. The other 184 had the same EM outcome. C’s routed F1 difference
-was −24.07 points (95% interval −30.06 to −17.79). Across all questions, C’s
-F1 difference was −1.66 points (−2.13 to −1.20). The exact McNemar p-value
-was 9.13e−13 in both comparisons because every fallback preserved A’s answer.
-
-To rehearse the oracle analysis, we reran the same router with R3’s dev event
-annotations on all 166 questions belonging to those ten passages. EM/F1 rose
-from 43.37/48.72 with extracted records to 44.58/49.92 with annotated records.
-This small, assistant-annotated dev sample subsequently received targeted review by R3. The
-full-dev router-oracle upper bound was 45.66 EM and 50.07 F1. The final
-hypothesis tests use the held-out split after F.
-
-## Final pre-freeze System C comparison
-
-R1 reproduced all 4,146 delivered predictions with the merged router, R3’s
-final records and templates T1, T2, T3, T4 and T7 enabled. C routed 398
+We evaluated all 4,146 development questions with the final v2 records and
+[templates T1, T2, T3, T4 and T7 enabled](results/dev_routing_comparison.json). C routed 398
 questions, used A for the other 3,748 and scored 45.95 EM / 50.38 F1.
 Compared with A, C gained 49 exact matches and lost 21. The paired F1 gain
 was 0.69 points (95% interval 0.32 to 1.06). The policy was selected on this
-internal-dev split. The refreshed B delivery scored 45.13 EM / 49.58 F1, compared with
+internal-dev split. B with v2 records scored 45.13 EM / 49.58 F1, compared with
 45.30 EM / 49.77 F1 for B with v1 records. Across the same questions, 340
 predictions changed, gaining 61 exact matches and losing 68.
 
 ## Event-gold annotation provenance
 
-R1 sampled 20 test passages using seed 42. An AI assistant transcribed the
-scoring plays from passage text. At R1’s request, an AI assistant then read
-all 20 passages into a separate worksheet before comparing it with the draft
-and its ambiguity notes. Both readings identified the same 167 individually
+We sampled 20 test passages using seed 42. An AI assistant transcribed the
+scoring plays from passage text. In a second pass, the assistant recorded plays
+from all 20 passages in a separate worksheet before comparing it with the
+first pass and its ambiguity notes. Both readings identified the same 167 individually
 described plays. Adjudication changed three quarter assignments and added
 146 scoring-team names supported by the evidence sentences.
 
@@ -174,7 +138,5 @@ Coordinated scoring plays have separate records and can share evidence spans.
 Player stat totals, duplicate recaps and conversions are excluded. Ambiguous
 multiplicities follow the explicitly described plays, with decisions recorded
 privately. Missing fields remain null. The validator checked sample membership,
-schema, order, surface forms and source spans. R1 recorded the reviewed file’s
-SHA-256 before test scoring and approved that version on December 10, 2026.
-At G, R1 releases the approved event file. The worksheet and passage-level
-decisions stay private.
+schema, order, surface forms and source spans. We approved the
+[reviewed file](../annotations/gold_events_test.jsonl) on December 10, 2026. The private worksheet and passage-level notes are excluded.

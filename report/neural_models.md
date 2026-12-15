@@ -1,4 +1,4 @@
-# Related Work and Methods — Neural Models (R2)
+# Neural models
 
 ## Related Work
 
@@ -28,9 +28,9 @@ After each epoch, we evaluated the models on the internal development set using 
 
 We selected checkpoints on internal development data and generated test predictions after freeze. System B trained on v1 records. We retained the selected checkpoint and used final v2 records for the refreshed development run and the frozen test run.
 
-## Internal development results (pre-freeze)
+## Internal development results
 
-The table reports checkpoint evaluation during training. Separately, scoring the original prediction files on 4,146 internal-dev questions gave A 45.273 EM / 49.684 F1 and B with v1 records 45.297 EM / 49.765 F1. With final v2 records, B scored 45.13 EM / 49.58 F1. The [final routing comparison](data_setup.md#final-pre-freeze-system-c-comparison) uses the refreshed predictions.
+The table reports checkpoint evaluation during training. Separately, scoring the original prediction files on 4,146 internal-dev questions gave A 45.273 EM / 49.684 F1 and B with v1 records 45.297 EM / 49.765 F1. With final v2 records, B scored 45.13 EM / 49.58 F1. The [final routing comparison](data_setup.md#development-comparison) uses the refreshed predictions.
 
 | Metric | System A | System B |
 |---|---:|---:|

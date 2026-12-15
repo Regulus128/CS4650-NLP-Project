@@ -15,5 +15,5 @@ the project's own code.
 
 Use `answer_json_to_strings` for conversion and `get_metrics` for individual
 answer scoring. Do not alter normalization or multi-span alignment locally.
-The planned JSONL evaluator must maximize EM and F1 independently over nonempty
+The [JSONL evaluator](evaluate.py) maximizes EM and F1 independently over nonempty
 gold alternatives, matching the upstream evaluation loop.
